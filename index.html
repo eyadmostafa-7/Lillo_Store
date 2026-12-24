@@ -1062,6 +1062,7 @@
       <button class="cat-pill" data-cat="عطور وسبلاش">عطور وسبلاش (200 مل)</button>
       <button class="cat-pill" data-cat="مكياج">مكياج</button>
       <button class="cat-pill" data-cat="هدايا">هدايا</button>
+      <button class="cat-pill" data-cat="العناية بالبشرة">العناية بالبشرة</button>
       <button class="cat-pill" data-cat="المفضلة">♥ المفضلة</button>
     </div>
 
@@ -1261,6 +1262,20 @@
             "image": "be-myself.jpg",
             "description": "معطر جسم عصري بنفحات زهرية فاكهية متوازنة للاستخدام اليومي — الحجم: 200 مللي.",
             "description_en": "Modern body mist with balanced floral-fruity notes for daily wear — Size: 200 ml."
+      },
+      {
+            "id": "vacation-caffeine-serum",
+            "name": "سيرم فاكيشن كافيين 5% (Vacation Caffeine Serum)",
+            "name_en": "Vacation Caffeine Serum 5%",
+            "category": "العناية بالبشرة",
+            "category_en": "Skincare",
+            "price": 270,
+            "size": "30 مللي",
+            "size_en": "30 ml",
+            "available": true,
+            "image": "vacation-caffeine-serum.jpg",
+            "description": "سيرم كافيين 5% مع هيالورونيك أسيد وسنتيلا لتقليل الانتفاخ والهالات — الحجم: 30 مللي.",
+            "description_en": "5% caffeine serum with hyaluronic acid and centella to reduce puffiness & dark circles — 30 ml."
       }
 ];
 
@@ -1300,6 +1315,7 @@
         splashes: "عطور وسبلاش (200 مل)",
         makeup: "مكياج",
         gifts: "هدايا",
+        skincare: "العناية بالبشرة",
         currency: "جنيه",
         addToCart: "أضف للسلة",
         outOfStock: "نفد المخزون",
@@ -1330,6 +1346,7 @@
         splashes: "Perfumes & Splashes (200 ml)",
         makeup: "Makeup",
         gifts: "Gifts",
+        skincare: "Skincare",
         currency: "EGP",
         addToCart: "Add to Cart",
         outOfStock: "Out of Stock",
@@ -1580,6 +1597,7 @@
         "عطور وسبلاش": t.splashes,
         "مكياج": t.makeup,
         "هدايا": t.gifts,
+        "العناية بالبشرة": t.skincare,
         "المفضلة": currentLang === "en" ? "♥ Favorites" : "♥ المفضلة"
       };
       document.querySelectorAll(".cat-pill").forEach((btn) => {

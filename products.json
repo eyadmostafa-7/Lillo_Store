@@ -80,5 +80,19 @@
     "image": "be-myself.jpg",
     "description": "معطر جسم عصري بنفحات زهرية فاكهية متوازنة للاستخدام اليومي — الحجم: 200 مللي.",
     "description_en": "Modern body mist with balanced floral-fruity notes for daily wear — Size: 200 ml."
+  },
+  {
+    "id": "vacation-caffeine-serum",
+    "name": "سيرم فاكيشن كافيين 5% (Vacation Caffeine Serum)",
+    "name_en": "Vacation Caffeine Serum 5%",
+    "category": "العناية بالبشرة",
+    "category_en": "Skincare",
+    "price": 270,
+    "size": "30 مللي",
+    "size_en": "30 ml",
+    "available": true,
+    "image": "vacation-caffeine-serum.jpg",
+    "description": "سيرم كافيين 5% مع هيالورونيك أسيد وسنتيلا لتقليل الانتفاخ والهالات — الحجم: 30 مللي.",
+    "description_en": "5% caffeine serum with hyaluronic acid and centella to reduce puffiness & dark circles — 30 ml."
   }
 ]

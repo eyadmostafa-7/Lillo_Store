@@ -1523,6 +1523,11 @@
         <input id="vto-opacity" type="range" min="15" max="80" value="46" />
         <span id="vto-opacity-val">46%</span>
       </div>
+      <div class="vto-slider-row">
+        <span>حجم التحديد</span>
+        <input id="vto-scale" type="range" min="70" max="140" value="100" />
+        <span id="vto-scale-val">100%</span>
+      </div>
       <div id="vto-brush-row" class="vto-slider-row" style="display:none;">
         <span>حجم الفرشاة</span>
         <input id="vto-brush" type="range" min="6" max="28" value="12" />
@@ -1530,7 +1535,7 @@
       </div>
 
       <div class="vto-hint">
-        💡 الفلتر بيتحدّد تلقائياً على الشفايف أول ما ترفع الصورة. لو حابب تضبطه يدوياً، تقدر تبدّل لوضع «تعديل يدوي» أو تمسح التحديد.
+        💡 الفلتر بيتحدّد تلقائياً على الشفايف. غيّر «حجم التحديد» بسهولة، أو اسحب التحديد في الوضع التلقائي لتحريكه، ولو احتجت لمسة أخيرة بدّل لـ «تعديل يدوي».
       </div>
     </div>
   </div>
@@ -2455,7 +2460,7 @@
       appendAiBotMessage(res.reply, res.matches);
     });
 
-    // Local Virtual Try-on (Auto lip detection + optional manual refine, 100% local & free)
+    // Local Virtual Try-on (Auto lip detection + size slider + drag-to-nudge + optional manual refine)
     (function initVto() {
       const fab = document.getElementById("vto-fab-btn");
       const modal = document.getElementById("vto-modal");
@@ -2469,18 +2474,26 @@
       const downloadBtn = document.getElementById("vto-download-btn");
       const opacityInput = document.getElementById("vto-opacity");
       const opacityVal = document.getElementById("vto-opacity-val");
+      const scaleInput = document.getElementById("vto-scale");
+      const scaleVal = document.getElementById("vto-scale-val");
       const brushRow = document.getElementById("vto-brush-row");
       const brushInput = document.getElementById("vto-brush");
       const brushVal = document.getElementById("vto-brush-val");
       const ctx = canvas.getContext("2d");
 
       let baseImage = null;
+      let detectedBox = null;
+      let offsetX = 0;
+      let offsetY = 0;
       let autoMask = null;
       let manualMask = null;
       let manualCtx = null;
       let manualMode = false;
       let isDrawing = false;
+      let isDraggingBox = false;
+      let dragStart = null;
       let currentColor = "#c83e5d";
+      let rebuildTimer = null;
 
       function openVto() { modal.classList.add("open"); }
       function closeVto() { modal.classList.remove("open"); }
@@ -2523,7 +2536,6 @@
             const ny = (y - cy) / (bh * 0.34);
             const ellipse = nx * nx + ny * ny;
 
-            // Stricter lip color separation to prevent nose/philtrum bleed
             const redExcess = r - g;
             const chroma = Math.max(r, g, b) - Math.min(r, g, b);
             const isLipPixel = ellipse <= 0.92 && redExcess > 16 && chroma > 20 && r > 70 && y > bh * 0.24;
@@ -2548,10 +2560,29 @@
         return soft;
       }
 
+      function rebuildAutoMask() {
+        if (!baseImage || !detectedBox) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        const factor = (Number(scaleInput ? scaleInput.value : 100)) / 100;
+        const cx = detectedBox.x + detectedBox.width / 2 + offsetX;
+        const cy = detectedBox.y + detectedBox.height / 2 + offsetY;
+        const nw = detectedBox.width * factor;
+        const nh = detectedBox.height * factor;
+        autoMask = buildLipMaskFromBox(w, h, cx - nw / 2, cy - nh / 2, nw, nh);
+        renderVto();
+      }
+
       async function detectLipsAutomatically() {
         const w = canvas.width;
         const h = canvas.height;
-        // Shifted lower so nose/philtrum is excluded
+        offsetX = 0;
+        offsetY = 0;
+        if (scaleInput) {
+          scaleInput.value = "100";
+          if (scaleVal) scaleVal.textContent = "100%";
+        }
+
         let box = { x: w * 0.38, y: h * 0.65, width: w * 0.24, height: h * 0.09 };
         let usedDetector = false;
 
@@ -2572,10 +2603,11 @@
           } catch (_) {}
         }
 
-        autoMask = buildLipMaskFromBox(w, h, box.x, box.y, box.width, box.height);
+        detectedBox = box;
+        rebuildAutoMask();
         statusEl.textContent = usedDetector
-          ? "✓ تم تحديد الشفايف تلقائياً بالوجه"
-          : "✓ تم تطبيق تحديد تلقائي للشفايف (يمكنك التبديل لـ «تعديل يدوي» للضبط الدقيق)";
+          ? "✓ تم تحديد الشفايف تلقائياً — عدّل الحجم أو اسحب للتحريك"
+          : "✓ تحديد تلقائي جاهز — عدّل «حجم التحديد» أو اسحب برفق على الشفايف";
       }
 
       function renderVto() {
@@ -2622,7 +2654,6 @@
             placeholder.style.display = "none";
             canvas.style.display = "block";
             await detectLipsAutomatically();
-            renderVto();
           };
           img.src = ev.target.result;
         };
@@ -2633,10 +2664,10 @@
         manualMode = !manualMode;
         modeBtn.textContent = manualMode ? "الوضع: تعديل يدوي" : "الوضع: تلقائي";
         brushRow.style.display = manualMode ? "flex" : "none";
-        canvas.style.cursor = manualMode ? "crosshair" : "default";
+        canvas.style.cursor = manualMode ? "crosshair" : "grab";
         statusEl.textContent = manualMode
           ? "وضع التعديل اليدوي: اسحب برفق على أطراف الشفايف فقط"
-          : "الوضع التلقائي مفعّل على الشفايف";
+          : "الوضع التلقائي: عدّل الحجم أو اسحب لتحريك التحديد";
       });
 
       function getPos(ev) {
@@ -2660,13 +2691,46 @@
         renderVto();
       }
 
-      canvas.addEventListener("mousedown", (e) => { if (!manualMode) return; isDrawing = true; drawDot(e); });
-      canvas.addEventListener("mousemove", (e) => { if (manualMode && isDrawing) drawDot(e); });
-      window.addEventListener("mouseup", () => { isDrawing = false; });
+      function startPointer(e) {
+        if (!baseImage) return;
+        if (manualMode) {
+          isDrawing = true;
+          drawDot(e);
+        } else {
+          isDraggingBox = true;
+          dragStart = getPos(e);
+          canvas.style.cursor = "grabbing";
+        }
+      }
 
-      canvas.addEventListener("touchstart", (e) => { if (!manualMode) return; e.preventDefault(); isDrawing = true; drawDot(e); }, { passive: false });
-      canvas.addEventListener("touchmove", (e) => { if (manualMode && isDrawing) drawDot(e); }, { passive: false });
-      window.addEventListener("touchend", () => { isDrawing = false; });
+      function movePointer(e) {
+        if (!baseImage) return;
+        if (manualMode && isDrawing) {
+          drawDot(e);
+        } else if (!manualMode && isDraggingBox && dragStart) {
+          const p = getPos(e);
+          offsetX += p.x - dragStart.x;
+          offsetY += p.y - dragStart.y;
+          dragStart = p;
+          clearTimeout(rebuildTimer);
+          rebuildTimer = setTimeout(rebuildAutoMask, 40);
+        }
+      }
+
+      function endPointer() {
+        isDrawing = false;
+        isDraggingBox = false;
+        dragStart = null;
+        if (!manualMode) canvas.style.cursor = "grab";
+      }
+
+      canvas.addEventListener("mousedown", startPointer);
+      canvas.addEventListener("mousemove", movePointer);
+      window.addEventListener("mouseup", endPointer);
+
+      canvas.addEventListener("touchstart", (e) => { if (!baseImage) return; e.preventDefault(); startPointer(e); }, { passive: false });
+      canvas.addEventListener("touchmove", (e) => { if (!baseImage) return; e.preventDefault(); movePointer(e); }, { passive: false });
+      window.addEventListener("touchend", endPointer);
 
       document.querySelectorAll("#vto-shades .vto-swatch").forEach((sw) => {
         sw.addEventListener("click", () => {
@@ -2682,6 +2746,14 @@
         renderVto();
       });
 
+      if (scaleInput) {
+        scaleInput.addEventListener("input", () => {
+          if (scaleVal) scaleVal.textContent = scaleInput.value + "%";
+          clearTimeout(rebuildTimer);
+          rebuildTimer = setTimeout(rebuildAutoMask, 40);
+        });
+      }
+
       brushInput.addEventListener("input", () => {
         brushVal.textContent = brushInput.value;
       });
@@ -2690,7 +2762,6 @@
         if (!baseImage) return;
         if (manualCtx) manualCtx.clearRect(0, 0, manualMask.width, manualMask.height);
         await detectLipsAutomatically();
-        renderVto();
       });
 
       downloadBtn.addEventListener("click", () => {

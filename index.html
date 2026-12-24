@@ -946,6 +946,31 @@
       border-color: var(--accent);
     }
 
+    .modal-fav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .modal-fav-btn.active {
+      color: #c83e5d;
+      border-color: #e3a7b0;
+      background: var(--accent-soft);
+    }
+
+    .modal-fav-btn:hover {
+      transform: scale(1.06);
+    }
+
     .toast {
       position: fixed;
       top: 18px;
@@ -1069,7 +1094,10 @@
     <div class="modal" role="dialog" aria-modal="true">
       <div class="panel-head">
         <span id="modal-cat" class="cat-tag"></span>
-        <button id="close-modal-btn" class="close-btn" aria-label="Close">✕</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="modal-fav-btn" class="modal-fav-btn" type="button" aria-label="Favorite">♥</button>
+          <button id="close-modal-btn" class="close-btn" aria-label="Close">✕</button>
+        </div>
       </div>
       <div id="modal-img-wrap" class="modal-img-wrap">
         <img id="modal-img" src="" alt="" />
@@ -1352,6 +1380,17 @@
       }
       localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
       renderProducts();
+      syncModalFavBtn();
+    }
+
+    function syncModalFavBtn() {
+      const btn = document.getElementById("modal-fav-btn");
+      if (!btn || !currentModalId) return;
+      const active = favorites.includes(currentModalId);
+      btn.classList.toggle("active", active);
+      btn.title = currentLang === "en"
+        ? (active ? "Remove from favorites" : "Add to favorites")
+        : (active ? "إزالة من المفضلة" : "إضافة إلى المفضلة");
     }
 
     function renderScentNotes(prod) {
@@ -1737,6 +1776,10 @@
           <div style="font-size:0.76rem;color:var(--accent-text);font-weight:700;">${s.price} ${t.currency}</div>
         </div>
       `).join("");
+
+      const modalFavBtn = document.getElementById("modal-fav-btn");
+      modalFavBtn.onclick = (e) => toggleFavorite(prod.id, e);
+      syncModalFavBtn();
 
       renderReviews(productId);
       const modal = document.getElementById("product-modal");

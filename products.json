@@ -1,1 +1,84 @@
-[]
+[
+  {
+    "id": "kohl-pencil",
+    "name": "قلم كحل",
+    "name_en": "Kohl Pencil",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 25,
+    "available": true,
+    "image": "kohl.jpg",
+    "description": "قلم كحل عملي للاستخدام اليومي بثبات مريح وتحديد سهل.",
+    "description_en": "Practical everyday kohl pencil with comfortable wear and easy definition."
+  },
+  {
+    "id": "blooming-peach-mist",
+    "name": "سبلاش لوشامو بلومينج بيتش (Blooming Peach)",
+    "name_en": "Le Chameau Blooming Peach Body Splash",
+    "category": "عطور وسبلاش",
+    "category_en": "Perfumes & Splashes",
+    "price": 200,
+    "size": "200 مللي",
+    "size_en": "200 ml",
+    "available": true,
+    "image": "blooming-peach.jpg",
+    "description": "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار — الحجم: 200 مللي.",
+    "description_en": "Refreshing body mist with peach and soft floral notes for daytime — Size: 200 ml."
+  },
+  {
+    "id": "lush-melody-mist",
+    "name": "سبلاش لوشامو لاش ميلودي (Lush Melody)",
+    "name_en": "Le Chameau Lush Melody Body Splash",
+    "category": "عطور وسبلاش",
+    "category_en": "Perfumes & Splashes",
+    "price": 200,
+    "size": "200 مللي",
+    "size_en": "200 ml",
+    "available": true,
+    "image": "lush-melody.jpg",
+    "description": "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش — الحجم: 200 مللي.",
+    "description_en": "Vibrant fruity body mist with a light, fresh tropical touch — Size: 200 ml."
+  },
+  {
+    "id": "magical-melon-mist",
+    "name": "سبلاش لوشامو ماجيكال ميلون (Magical Melon)",
+    "name_en": "Le Chameau Magical Melon Body Splash",
+    "category": "عطور وسبلاش",
+    "category_en": "Perfumes & Splashes",
+    "price": 200,
+    "size": "200 مللي",
+    "size_en": "200 ml",
+    "available": true,
+    "image": "magical-melon.jpg",
+    "description": "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة — الحجم: 200 مللي.",
+    "description_en": "Soft body mist with sweet melon notes and a light floral hint — Size: 200 ml."
+  },
+  {
+    "id": "mystery-charm-mist",
+    "name": "سبلاش دير بودي ميستري تشارم (Mystery Charm)",
+    "name_en": "Dear Body Mystery Charm Body Splash",
+    "category": "عطور وسبلاش",
+    "category_en": "Perfumes & Splashes",
+    "price": 200,
+    "size": "200 مللي",
+    "size_en": "200 ml",
+    "available": true,
+    "image": "mystery-charm.jpg",
+    "description": "معطر جسم أنثوي بطابع زهري دافئ مناسب للمساء والهدايا — الحجم: 200 مللي.",
+    "description_en": "Feminine body mist with a warm floral profile suited for evenings and gifts — Size: 200 ml."
+  },
+  {
+    "id": "be-myself-mist",
+    "name": "سبلاش دير بودي بي ماي سيلف (be myself)",
+    "name_en": "Dear Body Be Myself Body Splash",
+    "category": "عطور وسبلاش",
+    "category_en": "Perfumes & Splashes",
+    "price": 200,
+    "size": "200 مللي",
+    "size_en": "200 ml",
+    "available": true,
+    "image": "be-myself.jpg",
+    "description": "معطر جسم عصري بنفحات زهرية فاكهية متوازنة للاستخدام اليومي — الحجم: 200 مللي.",
+    "description_en": "Modern body mist with balanced floral-fruity notes for daily wear — Size: 200 ml."
+  }
+]

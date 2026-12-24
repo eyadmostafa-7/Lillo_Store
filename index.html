@@ -45,6 +45,29 @@
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
+    .lang-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--accent);
+    }
+
     .theme-toggle:hover {
       border-color: var(--accent);
     }
@@ -415,6 +438,7 @@
   <div class="container">
     <header>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">🌙</button>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;width:100%;">
         <div dir="ltr" style="display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:18px;background:var(--badge-bg);border:1.5px solid var(--border);max-width:100%;">
           <span style="width:36px;height:36px;border-radius:50%;background:#9e4766;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -493,7 +517,7 @@
   <script>
     const STORE_CONFIG = {
       name: "ليلو ستور",
-      whatsapp: "201060422673"
+      whatsapp: "201014504354"
     };
 
     const FALLBACK_PRODUCTS = [
@@ -554,11 +578,115 @@
 ];
 
     const CART_KEY = "lillo_store_cart_v1";
+    const LANG_KEY = "lillo_store_lang_v1";
+    const THEME_KEY = "lillo_store_theme_v1";
+
+    const I18N = {
+      ar: {
+        title: "ليلو ستور",
+        subtitle: "مكياج، عطور وسبلاش، وهدايا",
+        searchPlaceholder: "ابحث عن منتج...",
+        all: "الكل",
+        splashes: "عطور وسبلاش",
+        makeup: "مكياج",
+        currency: "جنيه",
+        addToCart: "أضف للسلة",
+        added: "تمت الإضافة ✓",
+        detailsHint: "اضغط للتفاصيل والصورة الكبيرة",
+        cartCount: (n) => `السلة: ${n} منتج`,
+        total: (t) => `الإجمالي: ${t} جنيه`,
+        openCart: "عرض السلة والطلب",
+        similarTitle: "منتجات مشابهة قد تعجبك",
+        cartTitle: "سلة المشتريات",
+        emptyCart: "السلة فارغة حالياً.",
+        notePlaceholder: "ملاحظة أو عنوان / درجة مطلوبة (اختياري)",
+        waSend: "إرسال الطلب على واتساب",
+        noMatches: "لا توجد منتجات مطابقة.",
+        langBtn: "EN",
+        waHeader: (name) => `مرحبًا ${name}، أرغب في تأكيد الطلب التالي:`,
+        waTotal: (t) => `الإجمالي: ${t} جنيه`,
+        waNote: (n) => `ملاحظات/العنوان: ${n}`
+      },
+      en: {
+        title: "Lillo Store",
+        subtitle: "Makeup, Perfumes & Splashes, and Gifts",
+        searchPlaceholder: "Search products...",
+        all: "All",
+        splashes: "Perfumes & Splashes",
+        makeup: "Makeup",
+        currency: "EGP",
+        addToCart: "Add to Cart",
+        added: "Added ✓",
+        detailsHint: "Tap for details & larger photo",
+        cartCount: (n) => `Cart: ${n} item${n === 1 ? "" : "s"}`,
+        total: (t) => `Total: ${t} EGP`,
+        openCart: "View Cart & Order",
+        similarTitle: "Similar products you may like",
+        cartTitle: "Shopping Cart",
+        emptyCart: "Your cart is currently empty.",
+        notePlaceholder: "Note, address, or shade preference (optional)",
+        waSend: "Send Order on WhatsApp",
+        noMatches: "No matching products.",
+        langBtn: "عربي",
+        waHeader: (name) => `Hello ${name}, I would like to confirm the following order:`,
+        waTotal: (t) => `Total: ${t} EGP`,
+        waNote: (n) => `Notes/Address: ${n}`
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) || "ar";
     let allProducts = [...FALLBACK_PRODUCTS];
     let activeCategory = "الكل";
     let searchQuery = "";
     let currentModalProductId = null;
     let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+
+    function t() {
+      return I18N[currentLang] || I18N.ar;
+    }
+
+    function pName(item) {
+      return currentLang === "en" && item.name_en ? item.name_en : item.name;
+    }
+
+    function pDesc(item) {
+      return currentLang === "en" && item.description_en ? item.description_en : (item.description || "");
+    }
+
+    function pCategory(item) {
+      return currentLang === "en" && item.category_en ? item.category_en : (item.category || "");
+    }
+
+    function pSize(item) {
+      return currentLang === "en" && item.size_en ? item.size_en : (item.size || "");
+    }
+
+    function applyLanguage() {
+      const tr = t();
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.title = tr.title;
+      document.querySelector(".subtitle").textContent = tr.subtitle;
+      document.getElementById("search-input").placeholder = tr.searchPlaceholder;
+      document.getElementById("open-cart-btn").textContent = tr.openCart;
+      document.querySelector(".similar-title").textContent = tr.similarTitle;
+      document.querySelector("#cart-drawer h2").textContent = tr.cartTitle;
+      document.getElementById("order-note").placeholder = tr.notePlaceholder;
+      document.getElementById("wa-checkout-btn").textContent = tr.waSend;
+      document.getElementById("lang-toggle").textContent = tr.langBtn;
+
+      const catLabels = { "الكل": tr.all, "عطور وسبلاش": tr.splashes, "مكياج": tr.makeup };
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const key = btn.dataset.cat;
+        if (catLabels[key]) btn.textContent = catLabels[key];
+      });
+
+      renderProducts();
+      renderCart();
+      if (currentModalProductId) {
+        openProductModal(currentModalProductId, true);
+      }
+    }
 
     function saveCart() {
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -572,7 +700,15 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, size: prod.size || "", qty: 1 });
+        cart.push({
+          id: prod.id,
+          name: prod.name,
+          name_en: prod.name_en || prod.name,
+          price: prod.price,
+          size: prod.size || "",
+          size_en: prod.size_en || prod.size || "",
+          qty: 1
+        });
       }
       saveCart();
     }
@@ -585,21 +721,25 @@
       saveCart();
     }
 
-    function openProductModal(productId) {
+    function openProductModal(productId, keepScroll = false) {
       const prod = allProducts.find((p) => p.id === productId);
       if (!prod) return;
       currentModalProductId = prod.id;
+      const tr = t();
 
-      document.getElementById("modal-cat").textContent = prod.category || "منتج";
-      document.getElementById("modal-title").textContent = prod.name;
-      document.getElementById("modal-desc").textContent = prod.description || "";
-      document.getElementById("modal-price").textContent = prod.size ? `${prod.price} جنيه (${prod.size})` : `${prod.price} جنيه`;
+      document.getElementById("modal-cat").textContent = pCategory(prod) || tr.all;
+      document.getElementById("modal-title").textContent = pName(prod);
+      document.getElementById("modal-desc").textContent = pDesc(prod);
+      const sz = pSize(prod);
+      document.getElementById("modal-price").textContent = sz
+        ? `${prod.price} ${tr.currency} (${sz})`
+        : `${prod.price} ${tr.currency}`;
 
       const imgWrap = document.getElementById("modal-img-wrap");
       const imgEl = document.getElementById("modal-img");
       if (prod.image) {
-        imgEl.src = `${prod.image}?v=20261224_2`;
-        imgEl.alt = prod.name;
+        imgEl.src = `${prod.image}?v=20261224_6`;
+        imgEl.alt = pName(prod);
         imgWrap.style.display = "flex";
         imgEl.onerror = () => { imgWrap.style.display = "none"; };
       } else {
@@ -607,10 +747,11 @@
       }
 
       const addBtn = document.getElementById("modal-add-btn");
+      addBtn.textContent = tr.addToCart;
       addBtn.onclick = () => {
         addToCart(prod.id);
-        addBtn.textContent = "تمت الإضافة ✓";
-        setTimeout(() => { addBtn.textContent = "أضف للسلة"; }, 1200);
+        addBtn.textContent = tr.added;
+        setTimeout(() => { addBtn.textContent = t().addToCart; }, 1200);
       };
 
       const similar = allProducts.filter(
@@ -626,9 +767,9 @@
         similarSection.style.display = "block";
         similarGrid.innerHTML = fallbackSimilar.slice(0, 4).map((item) => `
           <div class="similar-card" onclick="openProductModal('${item.id}')">
-            ${item.image ? `<img class="similar-img" src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'" />` : ""}
-            <div class="similar-name">${item.name}</div>
-            <div class="similar-price">${item.price} جنيه</div>
+            ${item.image ? `<img class="similar-img" src="${item.image}" alt="${pName(item)}" loading="lazy" onerror="this.style.display='none'" />` : ""}
+            <div class="similar-name">${pName(item)}</div>
+            <div class="similar-price">${item.price} ${tr.currency}</div>
           </div>
         `).join("");
       } else {
@@ -637,7 +778,7 @@
 
       const modal = document.getElementById("product-modal");
       modal.classList.add("open");
-      modal.querySelector(".modal").scrollTop = 0;
+      if (!keepScroll) modal.querySelector(".modal").scrollTop = 0;
     }
 
     function closeProductModal() {
@@ -647,71 +788,85 @@
 
     function renderProducts() {
       const listEl = document.getElementById("products-list");
+      const tr = t();
       const filtered = allProducts.filter((item) => {
         if (!item.available) return false;
         const matchCat = activeCategory === "الكل" || item.category === activeCategory;
         const q = searchQuery.trim().toLowerCase();
-        const matchSearch = !q || item.name.toLowerCase().includes(q) || (item.description || "").toLowerCase().includes(q);
+        const matchSearch = !q
+          || pName(item).toLowerCase().includes(q)
+          || item.name.toLowerCase().includes(q)
+          || pDesc(item).toLowerCase().includes(q);
         return matchCat && matchSearch;
       });
 
       listEl.innerHTML = filtered.map((item) => {
+        const sz = pSize(item);
         const imgHtml = item.image
-          ? `<img class="product-img" src="${item.image}" alt="${item.name}" loading="lazy" width="72" height="72" onerror="this.style.display='none'" />`
+          ? `<img class="product-img" src="${item.image}" alt="${pName(item)}" loading="lazy" width="72" height="72" onerror="this.style.display='none'" />`
           : "";
         return `
           <article class="card">
             <div class="product-info" onclick="openProductModal('${item.id}')">
               ${imgHtml}
               <div>
-                <h2 class="product-name">${item.name}</h2>
-                <p class="product-desc">${item.description || ""}</p>
-                <div class="price">${item.price} جنيه${item.size ? ` · <span style="color:var(--muted);font-weight:600;font-size:0.86rem;">${item.size}</span>` : ""}</div>
-                <span class="details-hint">اضغط للتفاصيل والصورة الكبيرة</span>
+                <h2 class="product-name">${pName(item)}</h2>
+                <p class="product-desc">${pDesc(item)}</p>
+                <div class="price">${item.price} ${tr.currency}${sz ? ` · <span style="color:var(--muted);font-weight:600;font-size:0.86rem;">${sz}</span>` : ""}</div>
+                <span class="details-hint">${tr.detailsHint}</span>
               </div>
             </div>
             <div class="actions">
-              <button class="btn add-btn" onclick="event.stopPropagation(); addToCart('${item.id}')">أضف للسلة</button>
+              <button class="btn add-btn" onclick="event.stopPropagation(); addToCart('${item.id}')">${tr.addToCart}</button>
             </div>
           </article>
         `;
-      }).join("") || `<p class="subtitle">لا توجد منتجات مطابقة.</p>`;
+      }).join("") || `<p class="subtitle">${tr.noMatches}</p>`;
     }
 
     function renderCart() {
+      const tr = t();
       const count = cart.reduce((sum, i) => sum + i.qty, 0);
       const total = cart.reduce((sum, i) => sum + i.qty * i.price, 0);
 
-      document.getElementById("cart-summary").textContent = `السلة: ${count} منتج`;
-      document.getElementById("cart-total").textContent = `الإجمالي: ${total} جنيه`;
-      document.getElementById("drawer-total").textContent = `الإجمالي: ${total} جنيه`;
+      document.getElementById("cart-summary").textContent = tr.cartCount(count);
+      document.getElementById("cart-total").textContent = tr.total(total);
+      document.getElementById("drawer-total").textContent = tr.total(total);
 
       const itemsEl = document.getElementById("cart-items");
       if (!cart.length) {
-        itemsEl.innerHTML = `<p class="subtitle">السلة فارغة حالياً.</p>`;
+        itemsEl.innerHTML = `<p class="subtitle">${tr.emptyCart}</p>`;
       } else {
-        itemsEl.innerHTML = cart.map((item) => `
-          <div class="cart-item">
-            <div>
-              <div style="font-weight:700;">${item.name}</div>
-              <div class="subtitle">${item.price} جنيه × ${item.qty}</div>
+        itemsEl.innerHTML = cart.map((item) => {
+          const itemLabel = currentLang === "en" && item.name_en ? item.name_en : item.name;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:700;">${itemLabel}</div>
+                <div class="subtitle">${item.price} ${tr.currency} × ${item.qty}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+              </div>
             </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       const note = document.getElementById("order-note").value.trim();
-      const lines = cart.map((i) => `- ${i.name}${i.size ? ` [${i.size}]` : ""} (${i.qty} × ${i.price} جنيه)`);
+      const storeLabel = currentLang === "en" ? "Lillo Store" : STORE_CONFIG.name;
+      const lines = cart.map((i) => {
+        const itemLabel = currentLang === "en" && i.name_en ? i.name_en : i.name;
+        const szLabel = currentLang === "en" ? (i.size_en || i.size) : i.size;
+        return `- ${itemLabel}${szLabel ? ` [${szLabel}]` : ""} (${i.qty} × ${i.price} ${tr.currency})`;
+      });
       const text = [
-        `مرحبًا ${STORE_CONFIG.name}، أرغب في تأكيد الطلب التالي:`,
+        tr.waHeader(storeLabel),
         ...lines,
-        `الإجمالي: ${total} جنيه`,
-        note ? `ملاحظات/العنوان: ${note}` : ""
+        tr.waTotal(total),
+        note ? tr.waNote(note) : ""
       ].filter(Boolean).join("\n");
 
       document.getElementById("wa-checkout-btn").href =
@@ -728,9 +883,14 @@
           }
         }
       } catch (_) {}
-      renderProducts();
-      renderCart();
+      applyLanguage();
     }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      localStorage.setItem(LANG_KEY, currentLang);
+      applyLanguage();
+    });
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value;
@@ -766,21 +926,13 @@
       }
     });
 
-
-    // Theme toggle (Dark / Light mode)
-    const THEME_KEY = "lillo_store_theme_v1";
     const themeToggleBtn = document.getElementById("theme-toggle");
-
     function applyTheme(mode) {
       const isDark = mode === "dark";
       document.body.classList.toggle("dark", isDark);
       themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
-      themeToggleBtn.setAttribute("aria-label", isDark ? "تبديل للوضع النهاري" : "تبديل للوضع الليلي");
     }
-
-    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-    applyTheme(savedTheme);
-
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
     themeToggleBtn.addEventListener("click", () => {
       const next = document.body.classList.contains("dark") ? "light" : "dark";
       localStorage.setItem(THEME_KEY, next);

@@ -2495,7 +2495,6 @@
         mask.height = h;
         const mctx = mask.getContext("2d");
 
-        // Sample source pixels in the lip zone to refine actual lip pixels (avoids chin/cheek bleed)
         const src = document.createElement("canvas");
         src.width = w;
         src.height = h;
@@ -2514,23 +2513,23 @@
         const out = mctx.createImageData(bw, bh);
         const od = out.data;
         const cx = bw / 2;
-        const cy = bh / 2;
+        const cy = bh * 0.56;
 
         for (let y = 0; y < bh; y++) {
           for (let x = 0; x < bw; x++) {
             const idx = (y * bw + x) * 4;
             const r = d[idx], g = d[idx + 1], b = d[idx + 2];
-            // Normalized ellipse distance for mouth shape
-            const nx = (x - cx) / (bw * 0.48);
-            const ny = (y - cy) / (bh * 0.46);
+            const nx = (x - cx) / (bw * 0.36);
+            const ny = (y - cy) / (bh * 0.34);
             const ellipse = nx * nx + ny * ny;
 
-            // Lip redness / chroma heuristic
-            const redness = (r - g) + 0.35 * (r - b);
-            const isLipPixel = ellipse <= 1.05 && redness > 10 && r > 55;
+            // Stricter lip color separation to prevent nose/philtrum bleed
+            const redExcess = r - g;
+            const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+            const isLipPixel = ellipse <= 0.92 && redExcess > 16 && chroma > 20 && r > 70 && y > bh * 0.24;
 
             if (isLipPixel) {
-              const feather = Math.max(0, Math.min(1, (1.12 - ellipse) * 2.2));
+              const feather = Math.max(0, Math.min(1, (0.98 - ellipse) * 2.6));
               od[idx] = 255;
               od[idx + 1] = 255;
               od[idx + 2] = 255;
@@ -2540,12 +2539,11 @@
         }
         mctx.putImageData(out, x0, y0);
 
-        // Soft blur for natural edges
         const soft = document.createElement("canvas");
         soft.width = w;
         soft.height = h;
         const s2 = soft.getContext("2d");
-        s2.filter = "blur(3px)";
+        s2.filter = "blur(1.5px)";
         s2.drawImage(mask, 0, 0);
         return soft;
       }
@@ -2553,7 +2551,8 @@
       async function detectLipsAutomatically() {
         const w = canvas.width;
         const h = canvas.height;
-        let box = { x: w * 0.35, y: h * 0.60, width: w * 0.30, height: h * 0.11 };
+        // Shifted lower so nose/philtrum is excluded
+        let box = { x: w * 0.38, y: h * 0.65, width: w * 0.24, height: h * 0.09 };
         let usedDetector = false;
 
         if ("FaceDetector" in window) {
@@ -2563,10 +2562,10 @@
             if (faces && faces.length) {
               const fb = faces[0].boundingBox;
               box = {
-                x: fb.x + fb.width * 0.24,
-                y: fb.y + fb.height * 0.65,
-                width: fb.width * 0.52,
-                height: fb.height * 0.18
+                x: fb.x + fb.width * 0.30,
+                y: fb.y + fb.height * 0.72,
+                width: fb.width * 0.40,
+                height: fb.height * 0.13
               };
               usedDetector = true;
             }

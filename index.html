@@ -621,6 +621,96 @@
       font-size: 0.92rem;
     }
 
+    .reviews-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .rating-score {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .stars-picker {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .star-btn {
+      border: none;
+      background: transparent;
+      font-size: 1.35rem;
+      cursor: pointer;
+      color: #d3c5c8;
+      padding: 0 2px;
+      line-height: 1;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-btn.active {
+      color: #e5a93c;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .review-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card-rating-mini {
+      font-size: 0.8rem;
+      color: #d4962a;
+      font-weight: 700;
+    }
+
     .toast {
       position: fixed;
       top: 18px;
@@ -740,6 +830,36 @@
       <div id="modal-price" class="product-price-line" style="font-size:1.1rem;"></div>
       <p id="modal-desc" style="margin:0;color:var(--muted);font-size:0.92rem;"></p>
       <button id="modal-add-btn" class="add-btn">أضف للسلة</button>
+      <div id="reviews-section" class="reviews-box">
+        <div class="rating-summary">
+          <div>
+            <div id="reviews-heading" style="font-weight:800;font-size:0.96rem;">التقييمات والآراء</div>
+            <div id="reviews-count" style="font-size:0.8rem;color:var(--muted);">0 تقييم</div>
+          </div>
+          <div style="text-align:end;">
+            <div id="reviews-avg" class="rating-score">0.0 ★</div>
+          </div>
+        </div>
+
+        <form id="review-form" class="review-form">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="pick-rating-label" style="font-size:0.84rem;font-weight:700;">اختاري التقييم:</span>
+            <div id="stars-picker" class="stars-picker" role="radiogroup" aria-label="Rating">
+              <button type="button" class="star-btn" data-val="1">★</button>
+              <button type="button" class="star-btn" data-val="2">★</button>
+              <button type="button" class="star-btn" data-val="3">★</button>
+              <button type="button" class="star-btn" data-val="4">★</button>
+              <button type="button" class="star-btn" data-val="5">★</button>
+            </div>
+          </div>
+          <input id="reviewer-name" class="note-input" type="text" placeholder="اسمك (اختياري)" maxlength="40" />
+          <textarea id="review-comment" class="note-input" rows="2" placeholder="اكتبي رأيك أو تجربتك مع المنتج..." style="resize:vertical;"></textarea>
+          <button id="submit-review-btn" type="submit" class="add-btn" style="margin-top:0;">إرسال التقييم</button>
+        </form>
+
+        <div id="reviews-list" class="review-list"></div>
+      </div>
+
       <div id="similar-section" style="border-top:1px solid var(--border);padding-top:10px;">
         <h3 id="similar-heading" style="margin:0 0 8px;font-size:0.95rem;">منتجات مشابهة قد تعجبك</h3>
         <div id="similar-grid" class="similar-grid"></div>
@@ -948,6 +1068,67 @@
     let heroTimer = null;
     let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 
+    const REVIEWS_KEY = "lillo_store_reviews_v1";
+    let reviewsStore = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "{}");
+    let draftRating = 5;
+
+    function getProductReviews(productId) {
+      return Array.isArray(reviewsStore[productId]) ? reviewsStore[productId] : [];
+    }
+
+    function getRatingStats(productId) {
+      const list = getProductReviews(productId);
+      if (!list.length) return { avg: 0, count: 0 };
+      const sum = list.reduce((s, r) => s + (Number(r.rating) || 0), 0);
+      return { avg: sum / list.length, count: list.length };
+    }
+
+    function renderStarsPicker() {
+      document.querySelectorAll("#stars-picker .star-btn").forEach((btn) => {
+        const v = Number(btn.dataset.val);
+        btn.classList.toggle("active", v <= draftRating);
+      });
+    }
+
+    function renderReviews(productId) {
+      const list = getProductReviews(productId);
+      const stats = getRatingStats(productId);
+      const isEn = currentLang === "en";
+
+      document.getElementById("reviews-heading").textContent = isEn ? "Ratings & Reviews" : "التقييمات والآراء";
+      document.getElementById("pick-rating-label").textContent = isEn ? "Your rating:" : "اختاري التقييم:";
+      document.getElementById("reviewer-name").placeholder = isEn ? "Your name (optional)" : "اسمك (اختياري)";
+      document.getElementById("review-comment").placeholder = isEn ? "Write your comment or experience..." : "اكتبي رأيك أو تجربتك مع المنتج...";
+      document.getElementById("submit-review-btn").textContent = isEn ? "Submit Review" : "إرسال التقييم";
+
+      document.getElementById("reviews-avg").textContent = `${stats.avg ? stats.avg.toFixed(1) : "0.0"} ★`;
+      document.getElementById("reviews-count").textContent = isEn
+        ? `${stats.count} review${stats.count === 1 ? "" : "s"}`
+        : `${stats.count} تقييم`;
+
+      const listEl = document.getElementById("reviews-list");
+      if (!list.length) {
+        listEl.innerHTML = `<div class="empty-msg" style="padding:12px 6px;">${isEn ? "No reviews yet. Be the first to rate!" : "لا توجد تعليقات بعد. كوني أول من يقيّم!"}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = list.slice().reverse().map((r) => {
+        const stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+        const safeName = (r.name || (isEn ? "Customer" : "عميلة")).replace(/</g, "&lt;");
+        const safeComment = (r.comment || "").replace(/</g, "&lt;");
+        return `
+          <div class="review-card">
+            <div class="review-meta">
+              <strong style="color:var(--text);">${safeName}</strong>
+              <span class="card-rating-mini">${stars}</span>
+            </div>
+            ${safeComment ? `<div style="font-size:0.86rem;color:var(--text);">${safeComment}</div>` : ""}
+            <div class="review-meta"><span>${r.date || ""}</span></div>
+          </div>
+        `;
+      }).join("");
+    }
+
     const tr = () => I18N[currentLang] || I18N.ar;
     const pName = (p) => (currentLang === "en" && p.name_en ? p.name_en : p.name);
     const pDesc = (p) => (currentLang === "en" && p.description_en ? p.description_en : (p.description || ""));
@@ -1086,7 +1267,7 @@
             </div>
             <div class="product-body">
               <h2 class="product-title">${pName(item)}</h2>
-              <div class="product-price-line">${priceLine}</div>
+              <div class="product-price-line">${priceLine}${(() => { const st = getRatingStats(item.id); return st.count ? ` · <span class="card-rating-mini">${st.avg.toFixed(1)} ★ (${st.count})</span>` : ""; })()}</div>
               <p class="product-desc">${pDesc(item)}</p>
               <button class="add-btn" type="button" onclick="event.stopPropagation(); addToCart('${item.id}')">${t.addToCart}</button>
             </div>
@@ -1190,6 +1371,7 @@
         </div>
       `).join("");
 
+      renderReviews(productId);
       const modal = document.getElementById("product-modal");
       modal.classList.add("open");
       if (!keepScroll) modal.querySelector(".modal").scrollTop = 0;
@@ -1262,6 +1444,41 @@
     });
 
     document.getElementById("order-note").addEventListener("input", renderCart);
+
+    document.querySelectorAll("#stars-picker .star-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftRating = Number(btn.dataset.val) || 5;
+        renderStarsPicker();
+      });
+    });
+
+    document.getElementById("review-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentModalId) return;
+      const nameVal = document.getElementById("reviewer-name").value.trim();
+      const commentVal = document.getElementById("review-comment").value.trim();
+      if (!commentVal && !draftRating) return;
+
+      const list = getProductReviews(currentModalId);
+      const today = new Date().toLocaleDateString(currentLang === "en" ? "en-GB" : "ar-EG");
+      list.push({
+        name: nameVal,
+        rating: draftRating,
+        comment: commentVal,
+        date: today
+      });
+      reviewsStore[currentModalId] = list;
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviewsStore));
+
+      document.getElementById("review-comment").value = "";
+      draftRating = 5;
+      renderStarsPicker();
+      renderReviews(currentModalId);
+      renderProducts();
+      showToast(currentLang === "en" ? "Review submitted ✓" : "تم إضافة تقييمك ✓");
+    });
+
+    renderStarsPicker();
 
     // Theme toggle
     const themeBtn = document.getElementById("theme-toggle");

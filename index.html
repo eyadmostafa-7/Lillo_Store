@@ -803,6 +803,149 @@
       border-color: var(--accent);
     }
 
+    .announce-bar {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sort-select {
+      padding: 0 12px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .sort-select:focus {
+      border-color: var(--accent);
+    }
+
+    .product-card {
+      position: relative;
+    }
+
+    .product-media img {
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.05);
+    }
+
+    .hero-img,
+    .similar-item img {
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      z-index: 2;
+      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fav-btn.active {
+      color: #c83e5d;
+      border-color: #e3a7b0;
+      background: var(--accent-soft);
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .notes-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--border);
+    }
+
+    .shipping-meter {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      text-align: center;
+    }
+
+    .gift-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .drawer-tools {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-outline-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mini-outline-btn:hover {
+      border-color: var(--accent);
+    }
+
     .toast {
       position: fixed;
       top: 18px;
@@ -825,6 +968,7 @@
 </head>
 <body>
   <div class="app">
+    <div id="announce-bar" class="announce-bar">✨ تشكيلة بادي سبلاش 200 مللي — شحن متاح وتغليف هدايا عند الطلب</div>
     <div id="json-alert" class="status-banner" role="status" aria-live="polite">
       <span id="json-alert-text"></span>
       <button id="json-alert-close" class="close-btn" type="button" style="width:26px;height:26px;font-size:0.8rem;" aria-label="Close">✕</button>
@@ -870,6 +1014,12 @@
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
       </div>
+      <select id="sort-select" class="sort-select" aria-label="Sort products">
+        <option value="default">الترتيب</option>
+        <option value="rating">الأعلى تقييماً</option>
+        <option value="price-asc">الأقل سعراً</option>
+        <option value="price-desc">الأعلى سعراً</option>
+      </select>
       <button id="reset-filters-btn" class="filter-icon-btn" type="button" title="إعادة ضبط الفلاتر" aria-label="Reset filters">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -887,6 +1037,7 @@
       <button class="cat-pill" data-cat="عطور وسبلاش">عطور وسبلاش (200 مل)</button>
       <button class="cat-pill" data-cat="مكياج">مكياج</button>
       <button class="cat-pill" data-cat="هدايا">هدايا</button>
+      <button class="cat-pill" data-cat="المفضلة">♥ المفضلة</button>
     </div>
 
     <section id="hero-banner" class="hero-card" aria-label="Featured promotion">
@@ -926,6 +1077,7 @@
       <h2 id="modal-title" style="margin:0;font-size:1.2rem;font-weight:800;"></h2>
       <div id="modal-price" class="product-price-line" style="font-size:1.1rem;"></div>
       <p id="modal-desc" style="margin:0;color:var(--muted);font-size:0.92rem;"></p>
+      <div id="modal-notes" class="notes-tags"></div>
       <div class="modal-actions-row">
         <button id="modal-add-btn" class="add-btn" style="margin-top:0;flex:1;">أضف للسلة</button>
         <button id="modal-share-btn" class="share-btn" type="button">مشاركة المنتج</button>
@@ -976,6 +1128,15 @@
       </div>
       <div id="cart-items" style="display:flex;flex-direction:column;gap:10px;flex:1;"></div>
       <input id="order-note" class="note-input" type="text" placeholder="ملاحظة أو عنوان / درجة مطلوبة (اختياري)" />
+      <div id="shipping-meter" class="shipping-meter">أضفي منتجات بقيمة 600 جنيه للحصول على شحن مجاني تقديري</div>
+      <label class="gift-toggle-row">
+        <span id="gift-wrap-label">🎁 تغليف هدايا (إضافة ملاحظة للطلب)</span>
+        <input id="gift-wrap-toggle" type="checkbox" />
+      </label>
+      <div class="drawer-tools">
+        <button id="copy-order-btn" class="mini-outline-btn" type="button">نسخ ملخص الطلب</button>
+        <button id="clear-cart-btn" class="mini-outline-btn" type="button">تفريغ السلة</button>
+      </div>
       <div id="drawer-total" class="product-price-line" style="font-size:1.05rem;">الإجمالي: 0 جنيه</div>
       <a id="wa-drawer-btn" class="wa-bar-btn" href="#" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
     </div>
@@ -1165,6 +1326,40 @@
       }
     };
 
+    const FAV_KEY = "lillo_store_favs_v1";
+    let favorites = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    let sortMode = "default";
+    const FREE_SHIPPING_THRESHOLD = 600;
+
+    const SCENT_NOTES = {
+      "blooming-peach-mist": ["خوخ منعش", "زهور ناعمة", "نهاري"],
+      "lush-melody-mist": ["فاكهي استوائي", "حيوي", "صيفي"],
+      "magical-melon-mist": ["شمام حلو", "لمسة زهرية", "ناعم"],
+      "mystery-charm-mist": ["زهري دافئ", "مسائي", "هدايا"],
+      "be-myself-mist": ["زهري فاكهي", "متوازن", "يومي"],
+      "kohl-pencil": ["ثبات يومي", "تحديد سهل", "أساسي"]
+    };
+
+    function toggleFavorite(productId, ev) {
+      if (ev) ev.stopPropagation();
+      const idx = favorites.indexOf(productId);
+      if (idx === -1) {
+        favorites.push(productId);
+        showToast(currentLang === "en" ? "Saved to favorites ♥" : "أُضيف إلى المفضلة ♥");
+      } else {
+        favorites.splice(idx, 1);
+        showToast(currentLang === "en" ? "Removed from favorites" : "أُزيل من المفضلة");
+      }
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      renderProducts();
+    }
+
+    function renderScentNotes(prod) {
+      const el = document.getElementById("modal-notes");
+      const notes = SCENT_NOTES[prod.id] || (prod.category === "عطور وسبلاش" ? ["200 مللي", "معطر جسم", "يومي"] : ["مكياج", "عملي"]);
+      el.innerHTML = notes.map((n) => `<span class="note-chip">${n}</span>`).join("");
+    }
+
     const CART_KEY = "lillo_store_cart_v1";
     const LANG_KEY = "lillo_store_lang_v1";
     const THEME_KEY = "lillo_store_theme_v1";
@@ -1333,6 +1528,7 @@
       document.getElementById("lang-ar").classList.toggle("active", currentLang === "ar");
       document.getElementById("lang-en").classList.toggle("active", currentLang === "en");
       document.getElementById("brand-sub").textContent = t.brandSub;
+      document.getElementById("announce-bar").textContent = currentLang === "en" ? "✨ 200ml Body Splashes — Delivery & Gift Wrapping Available" : "✨ تشكيلة بادي سبلاش 200 مللي — شحن متاح وتغليف هدايا عند الطلب";
       document.getElementById("search-input").placeholder = t.searchPlaceholder;
       document.getElementById("wa-bottom-label").textContent = t.waSend;
       document.getElementById("cart-title").textContent = t.cartTitle;
@@ -1344,7 +1540,8 @@
         "الكل": t.all,
         "عطور وسبلاش": t.splashes,
         "مكياج": t.makeup,
-        "هدايا": t.gifts
+        "هدايا": t.gifts,
+        "المفضلة": currentLang === "en" ? "♥ Favorites" : "♥ المفضلة"
       };
       document.querySelectorAll(".cat-pill").forEach((btn) => {
         if (map[btn.dataset.cat]) btn.textContent = map[btn.dataset.cat];
@@ -1360,15 +1557,23 @@
       const listEl = document.getElementById("products-list");
       const t = tr();
       const q = searchQuery.trim().toLowerCase();
-      const filtered = allProducts.filter((item) => {
+      let filtered = allProducts.filter((item) => {
         if (!item.available) return false;
-        const matchCat = activeCategory === "الكل" || item.category === activeCategory;
+        const matchCat = activeCategory === "الكل"
+          ? true
+          : (activeCategory === "المفضلة" ? favorites.includes(item.id) : item.category === activeCategory);
         const matchQ = !q
           || pName(item).toLowerCase().includes(q)
           || item.name.toLowerCase().includes(q)
           || pDesc(item).toLowerCase().includes(q);
         return matchCat && matchQ;
       });
+
+      if (sortMode === "price-asc") filtered = filtered.slice().sort((a, b) => a.price - b.price);
+      if (sortMode === "price-desc") filtered = filtered.slice().sort((a, b) => b.price - a.price);
+      if (sortMode === "rating") {
+        filtered = filtered.slice().sort((a, b) => getRatingStats(b.id).avg - getRatingStats(a.id).avg);
+      }
 
       if (!filtered.length) {
         listEl.innerHTML = `<div class="empty-msg">${t.noMatches}</div>`;
@@ -1384,6 +1589,7 @@
         const stockBadge = `<span class="stock-badge ${inStock ? "stock-in" : "stock-out"}">${inStock ? t.inStock : t.outOfStock}</span>`;
         return `
           <article class="product-card" onclick="openModal('${item.id}')">
+            <button class="fav-btn ${favorites.includes(item.id) ? "active" : ""}" type="button" aria-label="Favorite" onclick="toggleFavorite('${item.id}', event)">♥</button>
             <div class="product-media">
               ${item.image ? `<img src="${item.image}?v=20261224_imgfix" alt="${pName(item)}" loading="lazy" onerror="this.style.display='none'" />` : ""}
             </div>
@@ -1406,6 +1612,15 @@
       document.getElementById("cart-badge").textContent = count;
       document.getElementById("bottom-summary").textContent = t.bottomSummary(count, total);
       document.getElementById("drawer-total").textContent = t.total(total);
+      const shipEl = document.getElementById("shipping-meter");
+      if (total >= FREE_SHIPPING_THRESHOLD) {
+        shipEl.textContent = currentLang === "en" ? "🎉 Eligible for estimated free shipping" : "🎉 مؤهل لشحن مجاني تقديري";
+      } else {
+        const rem = FREE_SHIPPING_THRESHOLD - total;
+        shipEl.textContent = currentLang === "en"
+          ? `Add ${rem} EGP more for estimated free shipping`
+          : `أضفي منتجات بقيمة ${rem} جنيه للوصول للشحن المجاني التقديري`;
+      }
 
       const itemsEl = document.getElementById("cart-items");
       if (!cart.length) {
@@ -1436,15 +1651,17 @@
       if (!cart.length) {
         waText = t.waEmpty(storeName);
       } else {
+        const giftWrap = document.getElementById("gift-wrap-toggle").checked;
         const lines = cart.map((i) => {
           const label = currentLang === "en" && i.name_en ? i.name_en : i.name;
           const sz = currentLang === "en" ? (i.size_en || i.size) : i.size;
-          return `- ${label}${sz ? ` [${sz}]` : ""} (${i.qty} × ${i.price} ${t.currency})`;
+          return `- [${i.id}] ${label}${sz ? ` [${sz}]` : ""} (${i.qty} × ${i.price} ${t.currency} = ${i.qty * i.price})`;
         });
         waText = [
           t.waHeader(storeName),
           ...lines,
           t.waTotal(total),
+          giftWrap ? (currentLang === "en" ? "Gift wrapping: Yes 🎁" : "تغليف هدايا: نعم 🎁") : "",
           note ? t.waNote(note) : ""
         ].filter(Boolean).join("\n");
       }
@@ -1463,6 +1680,7 @@
       document.getElementById("modal-cat").textContent = pCat(prod);
       document.getElementById("modal-title").textContent = pName(prod);
       document.getElementById("modal-desc").textContent = pDesc(prod);
+      renderScentNotes(prod);
       const sz = pSize(prod);
       document.getElementById("modal-price").textContent = sz
         ? `${prod.price} ${t.currency} — ${sz}`
@@ -1566,6 +1784,8 @@
     document.getElementById("reset-filters-btn").addEventListener("click", () => {
       searchQuery = "";
       activeCategory = "الكل";
+      sortMode = "default";
+      document.getElementById("sort-select").value = "default";
       document.getElementById("search-input").value = "";
       document.querySelectorAll(".cat-pill").forEach((b) => {
         b.classList.toggle("active", b.dataset.cat === "الكل");
@@ -1628,6 +1848,22 @@
     });
 
     renderStarsPicker();
+
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderProducts();
+    });
+    document.getElementById("gift-wrap-toggle").addEventListener("change", renderCart);
+    document.getElementById("copy-order-btn").addEventListener("click", async () => {
+      const txt = decodeURIComponent((document.getElementById("wa-drawer-btn").href.split("text=")[1] || ""));
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      showToast(currentLang === "en" ? "Order summary copied ✓" : "تم نسخ ملخص الطلب ✓");
+    });
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      cart = [];
+      saveCart();
+      showToast(currentLang === "en" ? "Cart cleared" : "تم تفريغ السلة");
+    });
 
     // Theme toggle
     const themeBtn = document.getElementById("theme-toggle");

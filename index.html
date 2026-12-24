@@ -572,7 +572,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, size: prod.size || "", qty: 1 });
       }
       saveCart();
     }
@@ -593,7 +593,7 @@
       document.getElementById("modal-cat").textContent = prod.category || "منتج";
       document.getElementById("modal-title").textContent = prod.name;
       document.getElementById("modal-desc").textContent = prod.description || "";
-      document.getElementById("modal-price").textContent = `${prod.price} جنيه`;
+      document.getElementById("modal-price").textContent = prod.size ? `${prod.price} جنيه (${prod.size})` : `${prod.price} جنيه`;
 
       const imgWrap = document.getElementById("modal-img-wrap");
       const imgEl = document.getElementById("modal-img");
@@ -666,7 +666,7 @@
               <div>
                 <h2 class="product-name">${item.name}</h2>
                 <p class="product-desc">${item.description || ""}</p>
-                <div class="price">${item.price} جنيه</div>
+                <div class="price">${item.price} جنيه${item.size ? ` · <span style="color:var(--muted);font-weight:600;font-size:0.86rem;">${item.size}</span>` : ""}</div>
                 <span class="details-hint">اضغط للتفاصيل والصورة الكبيرة</span>
               </div>
             </div>
@@ -706,7 +706,7 @@
       }
 
       const note = document.getElementById("order-note").value.trim();
-      const lines = cart.map((i) => `- ${i.name} (${i.qty} × ${i.price} جنيه)`);
+      const lines = cart.map((i) => `- ${i.name}${i.size ? ` [${i.size}]` : ""} (${i.qty} × ${i.price} جنيه)`);
       const text = [
         `مرحبًا ${STORE_CONFIG.name}، أرغب في تأكيد الطلب التالي:`,
         ...lines,

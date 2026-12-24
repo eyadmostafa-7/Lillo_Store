@@ -13,6 +13,40 @@
       --accent: #9e4766;
       --accent-dark: #7d344e;
       --border: #eadfe4;
+      --badge-bg: #faf7f5;
+    }
+
+    body.dark {
+      --bg: #141113;
+      --card: #1e191c;
+      --text: #f3ecee;
+      --muted: #b0a3a8;
+      --accent: #b85678;
+      --accent-dark: #d17494;
+      --border: #332a2f;
+      --badge-bg: #262024;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
     }
 
     * { box-sizing: border-box; }
@@ -32,6 +66,7 @@
     }
 
     header {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -56,6 +91,7 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
+      color: var(--text);
       font-size: 0.95rem;
     }
 
@@ -346,6 +382,7 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
+      color: var(--text);
       cursor: pointer;
       font-weight: 700;
       display: inline-flex;
@@ -358,6 +395,8 @@
       padding: 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
       font-family: inherit;
     }
 
@@ -375,8 +414,9 @@
 <body>
   <div class="container">
     <header>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">🌙</button>
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;width:100%;">
-        <div dir="ltr" style="display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:18px;background:#faf7f5;border:1.5px solid #eadfe4;max-width:100%;">
+        <div dir="ltr" style="display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:18px;background:var(--badge-bg);border:1.5px solid var(--border);max-width:100%;">
           <span style="width:36px;height:36px;border-radius:50%;background:#9e4766;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M7 6v12h10" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -384,7 +424,7 @@
             </svg>
           </span>
           <span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15;">
-            <span style="font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;font-weight:700;color:#1f1b1d;letter-spacing:0.4px;white-space:nowrap;">Lillo Store</span>
+            <span style="font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;font-weight:700;color:var(--text);letter-spacing:0.4px;white-space:nowrap;">Lillo Store</span>
             <span style="font-family:system-ui,-apple-system,sans-serif;font-size:0.62rem;font-weight:700;color:#9e4766;letter-spacing:2px;margin-top:2px;white-space:nowrap;">BEAUTY &amp; GIFTS</span>
           </span>
         </div>
@@ -724,6 +764,27 @@
       if (e.target.id === "product-modal") {
         closeProductModal();
       }
+    });
+
+
+    // Theme toggle (Dark / Light mode)
+    const THEME_KEY = "lillo_store_theme_v1";
+    const themeToggleBtn = document.getElementById("theme-toggle");
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
+      themeToggleBtn.setAttribute("aria-label", isDark ? "تبديل للوضع النهاري" : "تبديل للوضع الليلي");
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener("click", () => {
+      const next = document.body.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
     });
 
     loadProducts();

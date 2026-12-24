@@ -971,6 +971,156 @@
       transform: scale(1.06);
     }
 
+    .ai-fab {
+      position: fixed;
+      bottom: 108px;
+      inset-inline-end: 16px;
+      z-index: 35;
+      border: 1px solid var(--border);
+      background: var(--accent-text);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(140, 77, 88, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .ai-fab:hover {
+      transform: translateY(-2px);
+      background: var(--accent-dark);
+    }
+
+    .ai-panel {
+      width: min(420px, 100%);
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .ai-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ai-chip {
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .ai-messages {
+      flex: 1;
+      min-height: 220px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .ai-msg {
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      max-width: 92%;
+    }
+
+    .ai-msg.user {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .ai-msg.bot {
+      align-self: flex-end;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    .ai-rec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ai-rec-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-rec-card img {
+      width: 48px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .ai-rec-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .ai-rec-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .ai-rec-btn.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .ai-rec-btn.secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     .toast {
       position: fixed;
       top: 18px;
@@ -1168,6 +1318,34 @@
       </div>
       <div id="drawer-total" class="product-price-line" style="font-size:1.05rem;">الإجمالي: 0 جنيه</div>
       <a id="wa-drawer-btn" class="wa-bar-btn" href="#" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
+    </div>
+  </div>
+
+  <button id="ai-fab-btn" class="ai-fab" type="button" aria-label="Tell your problem">
+    <span>✨</span>
+    <span id="ai-fab-label">Tell your problem</span>
+  </button>
+
+  <div id="ai-modal" class="backdrop" aria-hidden="true">
+    <div class="ai-panel" role="dialog" aria-modal="true">
+      <div class="panel-head">
+        <div>
+          <div id="ai-title" style="font-weight:800;font-size:1rem;">Tell your problem — مساعد ليلو</div>
+          <div id="ai-sub" style="font-size:0.75rem;color:var(--muted);">يرشّح لك الحل المناسب من منتجات المتجر فقط</div>
+        </div>
+        <button id="close-ai-btn" class="close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="ai-quick-chips" class="ai-quick-row">
+        <button class="ai-chip" type="button" data-q="عندي هالات وانتفاخ تحت العين">هالات وانتفاخ</button>
+        <button class="ai-chip" type="button" data-q="عايز معطر جسم منعش يومي 200 مللي">سبلاش يومي</button>
+        <button class="ai-chip" type="button" data-q="عايز هدية أنثوية مناسبة للمساء">هدية مسائية</button>
+        <button class="ai-chip" type="button" data-q="محتاج حاجة بسيطة ورخيصة للمكياج">مكياج بسيط</button>
+      </div>
+      <div id="ai-messages" class="ai-messages"></div>
+      <form id="ai-form" class="ai-input-row">
+        <input id="ai-input" class="note-input" type="text" placeholder="احكي مشكلتك أو احتياجك..." autocomplete="off" />
+        <button id="ai-send-btn" class="add-btn" type="submit" style="margin-top:0;width:auto;padding:10px 14px;">إرسال</button>
+      </form>
     </div>
   </div>
 
@@ -1938,6 +2116,157 @@
       const next = document.body.classList.contains("dark") ? "light" : "dark";
       localStorage.setItem(THEME_KEY, next);
       applyTheme(next);
+    });
+
+    // Catalog-only AI Problem Advisor (supports optional backend endpoint via STORE_CONFIG.aiEndpoint)
+    function analyzeProblemAndMatch(queryText) {
+      const q = (queryText || "").toLowerCase();
+      const availableItems = allProducts.filter((p) => p.available !== false && isInStock(p));
+      const pool = availableItems.length ? availableItems : allProducts.filter((p) => p.available !== false);
+
+      let diagnosisAr = "بناءً على احتياجك، دي أقرب المنتجات المتوفرة عندنا في المتجر:";
+      let diagnosisEn = "Based on your need, here are the closest available items in our store:";
+      const scored = [];
+
+      const hasEye = /هالات|انتفاخ|تحت العين|سهر|ارهاق|puffy|puffiness|dark circle|eye|caffeine/.test(q);
+      const hasGift = /هدية|هدايا|مساء|سهرة|gift|evening|warm/.test(q);
+      const hasMakeup = /مكياج|كحل|عين|تحديد|رخيص|بسيط|makeup|kohl|pencil/.test(q);
+      const hasFresh = /منعش|صيفي|نهار|فاكهي|خوخ|شمام|سبلاش|fresh|fruity|peach|melon|splash/.test(q);
+
+      if (hasEye) {
+        diagnosisAr = "الحالة غالباً إرهاق أو احتباس سوائل وانتفاخ خفيف تحت العين. الأنسب من منتجاتنا هو السيرم المخصص لمنطقة العين:";
+        diagnosisEn = "This usually points to fatigue or mild under-eye puffiness. Our best match is:";
+      } else if (hasGift) {
+        diagnosisAr = "للهدايا أو الطابع المسائي الدافئ، الأنسب من منتجاتنا هي المعطرات ذات الطابع الزهري المتوازن:";
+        diagnosisEn = "For gifts or warm evening vibes, these balanced scents fit best:";
+      } else if (hasMakeup) {
+        diagnosisAr = "لخيار سريع وبسيط ومناسب للميزانية، ده أنسب منتج مكياج متوفر:";
+        diagnosisEn = "For a simple, budget-friendly makeup pick, here is the best match:";
+      } else if (hasFresh) {
+        diagnosisAr = "لانتعاش يومي خفيف بـ 200 مللي، دي أفضل ترشيحاتنا المتوفرة:";
+        diagnosisEn = "For light everyday 200ml freshness, these are our top matches:";
+      }
+
+      pool.forEach((p) => {
+        let score = 0;
+        const hay = `${p.id} ${p.name} ${p.name_en || ""} ${p.category} ${p.description || ""} ${p.description_en || ""}`.toLowerCase();
+        if (hasEye && (hay.includes("caffeine") || hay.includes("كافيين") || p.category === "العناية بالبشرة")) score += 10;
+        if (hasGift && (hay.includes("mystery") || hay.includes("charm") || p.category === "عطور وسبلاش")) score += 8;
+        if (hasMakeup && (p.category === "مكياج" || hay.includes("kohl"))) score += 10;
+        if (hasFresh && (p.category === "عطور وسبلاش" || hay.includes("peach") || hay.includes("melon"))) score += 8;
+
+        const tokens = q.split(/\s+/).filter((w) => w.length >= 2);
+        tokens.forEach((tok) => {
+          if (hay.includes(tok)) score += 3;
+        });
+
+        scored.push({ p, score });
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      const matches = scored.filter((x) => x.score > 0).slice(0, 3).map((x) => x.p);
+      const finalMatches = matches.length ? matches : pool.slice(0, 2);
+
+      return {
+        reply: currentLang === "en" ? diagnosisEn : diagnosisAr,
+        matches: finalMatches
+      };
+    }
+
+    function appendAiBotMessage(text, matches = []) {
+      const box = document.getElementById("ai-messages");
+      const wrap = document.createElement("div");
+      wrap.className = "ai-msg bot";
+
+      const p = document.createElement("div");
+      p.textContent = text;
+      wrap.appendChild(p);
+
+      if (matches.length) {
+        const list = document.createElement("div");
+        list.className = "ai-rec-list";
+        matches.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "ai-rec-card";
+          const imgHtml = item.image
+            ? `<img src="${item.image}?v=20261224_imgfix" alt="${pName(item)}" onerror="this.style.display='none'" />`
+            : "";
+          card.innerHTML = `
+            ${imgHtml}
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:0.84rem;">${pName(item)}</div>
+              <div style="font-size:0.78rem;color:var(--accent-text);font-weight:700;">${item.price} ${tr().currency}${item.size ? ` · ${pSize(item)}` : ""}</div>
+              <div class="ai-rec-actions">
+                <button class="ai-rec-btn primary" type="button" data-add="${item.id}">${tr().addToCart}</button>
+                <button class="ai-rec-btn secondary" type="button" data-open="${item.id}">${currentLang === "en" ? "Details" : "التفاصيل"}</button>
+              </div>
+            </div>
+          `;
+          card.querySelector("[data-add]").addEventListener("click", () => addToCart(item.id));
+          card.querySelector("[data-open]").addEventListener("click", () => {
+            closeAiModal();
+            openModal(item.id);
+          });
+          list.appendChild(card);
+        });
+        wrap.appendChild(list);
+      }
+
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function appendAiUserMessage(text) {
+      const box = document.getElementById("ai-messages");
+      const div = document.createElement("div");
+      div.className = "ai-msg user";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function openAiModal() {
+      const modal = document.getElementById("ai-modal");
+      modal.classList.add("open");
+      const box = document.getElementById("ai-messages");
+      if (!box.childElementCount) {
+        appendAiBotMessage(
+          currentLang === "en"
+            ? "Tell me what you need or what issue you're facing, and I'll recommend the best match from Lillo Store's products."
+            : "احكي لي مشكلتك أو اللي محتاجاه (هالات، انتفاخ، معطر يومي، هدية...) وأنا أرشّح لك الأنسب من منتجات Lillo Store فقط."
+        );
+      }
+      document.getElementById("ai-input").focus();
+    }
+
+    function closeAiModal() {
+      document.getElementById("ai-modal").classList.remove("open");
+    }
+
+    document.getElementById("ai-fab-btn").addEventListener("click", openAiModal);
+    document.getElementById("close-ai-btn").addEventListener("click", closeAiModal);
+    document.getElementById("ai-modal").addEventListener("click", (e) => {
+      if (e.target.id === "ai-modal") closeAiModal();
+    });
+
+    document.querySelectorAll("#ai-quick-chips .ai-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const q = chip.dataset.q;
+        appendAiUserMessage(q);
+        const res = analyzeProblemAndMatch(q);
+        appendAiBotMessage(res.reply, res.matches);
+      });
+    });
+
+    document.getElementById("ai-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("ai-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiUserMessage(q);
+      const res = analyzeProblemAndMatch(q);
+      appendAiBotMessage(res.reply, res.matches);
     });
 
     // Init

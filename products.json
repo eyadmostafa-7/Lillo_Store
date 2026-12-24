@@ -1,0 +1,56 @@
+[
+  {
+    "id": "kohl-pencil",
+    "name": "قلم كحل",
+    "category": "مكياج",
+    "price": 200,
+    "available": true,
+    "image": "kohl.jpg",
+    "description": "قلم كحل عملي للاستخدام اليومي بثبات مريح وتحديد سهل."
+  },
+  {
+    "id": "blooming-peach-mist",
+    "name": "سبلاش لوشامو بلومينج بيتش (Blooming Peach)",
+    "category": "عطور وسبلاش",
+    "price": 200,
+    "available": true,
+    "image": "blooming-peach.jpg",
+    "description": "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار."
+  },
+  {
+    "id": "lush-melody-mist",
+    "name": "سبلاش لوشامو لاش ميلودي (Lush Melody)",
+    "category": "عطور وسبلاش",
+    "price": 200,
+    "available": true,
+    "image": "lush-melody.jpg",
+    "description": "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش."
+  },
+  {
+    "id": "magical-melon-mist",
+    "name": "سبلاش لوشامو ماجيكال ميلون (Magical Melon)",
+    "category": "عطور وسبلاش",
+    "price": 200,
+    "available": true,
+    "image": "magical-melon.jpg",
+    "description": "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة."
+  },
+  {
+    "id": "mystery-charm-mist",
+    "name": "سبلاش دير بودي ميستري تشارم (Mystery Charm)",
+    "category": "عطور وسبلاش",
+    "price": 200,
+    "available": true,
+    "image": "mystery-charm.jpg",
+    "description": "معطر جسم أنثوي بطابع زهري دافئ مناسب للمساء والهدايا."
+  },
+  {
+    "id": "be-myself-mist",
+    "name": "سبلاش دير بودي بي ماي سيلف (be myself)",
+    "category": "عطور وسبلاش",
+    "price": 200,
+    "available": true,
+    "image": "be-myself.jpg",
+    "description": "معطر جسم عصري بنفحات زهرية فاكهية متوازنة للاستخدام اليومي."
+  }
+]

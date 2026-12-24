@@ -15,9 +15,7 @@
       --border: #eadfe4;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -28,9 +26,9 @@
     }
 
     .container {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 110px;
     }
 
     header {
@@ -38,19 +36,43 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.6rem;
+    h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
+    .search-input {
+      flex: 1 1 220px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
       font-size: 0.95rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .grid {
@@ -63,50 +85,176 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .product-name {
-      margin: 0 0 4px;
-      font-size: 1.05rem;
-      font-weight: 700;
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .price {
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .order-btn {
-      display: inline-block;
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      padding: 10px 14px;
+    .product-img {
+      width: 72px;
+      height: 72px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #f4eef1;
+      flex-shrink: 0;
+    }
+
+    .product-name { margin: 0 0 2px; font-size: 1.02rem; font-weight: 700; }
+    .product-desc { margin: 0 0 6px; color: var(--muted); font-size: 0.88rem; }
+    .price { color: var(--accent-dark); font-weight: 700; font-size: 0.98rem; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
       white-space: nowrap;
     }
 
-    .order-btn:hover {
-      background: var(--accent-dark);
+    .add-btn { background: var(--accent); color: #fff; }
+    .add-btn:hover { background: var(--accent-dark); }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 20;
+    }
+
+    .cart-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(420px, 100%);
+      height: 100%;
+      background: var(--card);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+
+    .wa-send {
+      background: #1f8a5b;
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1 id="store-name"></h1>
-      <p class="subtitle">قائمة المنتجات</p>
+      <h1 id="store-name">ليلو ستور</h1>
+      <p class="subtitle">مكياج، عطور وسبلاش، وهدايا</p>
     </header>
 
+    <div class="controls">
+      <input id="search-input" class="search-input" type="search" placeholder="ابحث عن منتج..." />
+      <button class="filter-btn active" data-cat="الكل">الكل</button>
+      <button class="filter-btn" data-cat="عطور وسبلاش">عطور وسبلاش</button>
+      <button class="filter-btn" data-cat="مكياج">مكياج</button>
+    </div>
+
     <main id="products-list" class="grid"></main>
+  </div>
+
+  <div class="cart-bar">
+    <div class="cart-bar-inner">
+      <div>
+        <strong id="cart-summary">السلة: 0 منتج</strong>
+        <div id="cart-total" class="price">الإجمالي: 0 جنيه</div>
+      </div>
+      <button id="open-cart-btn" class="btn add-btn">عرض السلة والطلب</button>
+    </div>
+  </div>
+
+  <div id="cart-drawer" class="drawer-backdrop" aria-hidden="true">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;font-size:1.2rem;">سلة المشتريات</h2>
+        <button id="close-cart-btn" class="qty-btn">✕</button>
+      </div>
+      <div id="cart-items" class="grid"></div>
+      <input id="order-note" class="note-input" type="text" placeholder="ملاحظة أو عنوان / درجة مطلوبة (اختياري)" />
+      <div id="drawer-total" class="price">الإجمالي: 0 جنيه</div>
+      <a id="wa-checkout-btn" class="wa-send" href="#" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
+    </div>
   </div>
 
   <script>
@@ -115,33 +263,208 @@
       whatsapp: "201070816474"
     };
 
-    const PRODUCTS = [
-      { name: "قلم كحل", price: 25, available: true }
-    ];
+    const FALLBACK_PRODUCTS = [
+      {
+            "id": "kohl-pencil",
+            "name": "قلم كحل",
+            "category": "مكياج",
+            "price": 200,
+            "available": true,
+            "image": "kohl.jpg",
+            "description": "قلم كحل عملي للاستخدام اليومي بثبات مريح وتحديد سهل."
+      },
+      {
+            "id": "blooming-peach-mist",
+            "name": "سبلاش لوشامو بلومينج بيتش (Blooming Peach)",
+            "category": "عطور وسبلاش",
+            "price": 200,
+            "available": true,
+            "image": "blooming-peach.jpg",
+            "description": "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار."
+      },
+      {
+            "id": "lush-melody-mist",
+            "name": "سبلاش لوشامو لاش ميلودي (Lush Melody)",
+            "category": "عطور وسبلاش",
+            "price": 200,
+            "available": true,
+            "image": "lush-melody.jpg",
+            "description": "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش."
+      },
+      {
+            "id": "magical-melon-mist",
+            "name": "سبلاش لوشامو ماجيكال ميلون (Magical Melon)",
+            "category": "عطور وسبلاش",
+            "price": 200,
+            "available": true,
+            "image": "magical-melon.jpg",
+            "description": "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة."
+      },
+      {
+            "id": "mystery-charm-mist",
+            "name": "سبلاش دير بودي ميستري تشارم (Mystery Charm)",
+            "category": "عطور وسبلاش",
+            "price": 200,
+            "available": true,
+            "image": "mystery-charm.jpg",
+            "description": "معطر جسم أنثوي بطابع زهري دافئ مناسب للمساء والهدايا."
+      },
+      {
+            "id": "be-myself-mist",
+            "name": "سبلاش دير بودي بي ماي سيلف (be myself)",
+            "category": "عطور وسبلاش",
+            "price": 200,
+            "available": true,
+            "image": "be-myself.jpg",
+            "description": "معطر جسم عصري بنفحات زهرية فاكهية متوازنة للاستخدام اليومي."
+      }
+];
 
-    document.title = STORE_CONFIG.name;
-    document.getElementById("store-name").textContent = STORE_CONFIG.name;
+    const CART_KEY = "lillo_store_cart_v1";
+    let allProducts = [...FALLBACK_PRODUCTS];
+    let activeCategory = "الكل";
+    let searchQuery = "";
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
 
-    const listEl = document.getElementById("products-list");
-    listEl.innerHTML = PRODUCTS
-      .filter((item) => item.available)
-      .map((item) => {
-        const msg = encodeURIComponent(
-          `مرحبًا ${STORE_CONFIG.name}، أرغب في طلب: ${item.name} (${item.price} جنيه)`
-        );
-        const waUrl = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${msg}`;
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      renderCart();
+    }
 
+    function addToCart(productId) {
+      const prod = allProducts.find((p) => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      }
+      saveCart();
+    }
+
+    function updateQty(productId, delta) {
+      const idx = cart.findIndex((c) => c.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function renderProducts() {
+      const listEl = document.getElementById("products-list");
+      const filtered = allProducts.filter((item) => {
+        if (!item.available) return false;
+        const matchCat = activeCategory === "الكل" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || item.name.toLowerCase().includes(q) || (item.description || "").toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      listEl.innerHTML = filtered.map((item) => {
+        const imgHtml = item.image
+          ? `<img class="product-img" src="${item.image}" alt="${item.name}" loading="lazy" width="72" height="72" onerror="this.style.display='none'" />`
+          : "";
         return `
           <article class="card">
-            <div>
-              <h2 class="product-name">${item.name}</h2>
-              <div class="price">${item.price} جنيه</div>
+            <div class="product-info">
+              ${imgHtml}
+              <div>
+                <h2 class="product-name">${item.name}</h2>
+                <p class="product-desc">${item.description || ""}</p>
+                <div class="price">${item.price} جنيه</div>
+              </div>
             </div>
-            <a class="order-btn" href="${waUrl}" target="_blank" rel="noopener">طلب واتساب</a>
+            <div class="actions">
+              <button class="btn add-btn" onclick="addToCart('${item.id}')">أضف للسلة</button>
+            </div>
           </article>
         `;
-      })
-      .join("");
+      }).join("") || `<p class="subtitle">لا توجد منتجات مطابقة.</p>`;
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.qty * i.price, 0);
+
+      document.getElementById("cart-summary").textContent = `السلة: ${count} منتج`;
+      document.getElementById("cart-total").textContent = `الإجمالي: ${total} جنيه`;
+      document.getElementById("drawer-total").textContent = `الإجمالي: ${total} جنيه`;
+
+      const itemsEl = document.getElementById("cart-items");
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p class="subtitle">السلة فارغة حالياً.</p>`;
+      } else {
+        itemsEl.innerHTML = cart.map((item) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;">${item.name}</div>
+              <div class="subtitle">${item.price} جنيه × ${item.qty}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const note = document.getElementById("order-note").value.trim();
+      const lines = cart.map((i) => `- ${i.name} (${i.qty} × ${i.price} جنيه)`);
+      const text = [
+        `مرحبًا ${STORE_CONFIG.name}، أرغب في تأكيد الطلب التالي:`,
+        ...lines,
+        `الإجمالي: ${total} جنيه`,
+        note ? `ملاحظات/العنوان: ${note}` : ""
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("wa-checkout-btn").href =
+        `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch("products.json?v=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            allProducts = data;
+          }
+        }
+      } catch (_) {}
+      renderProducts();
+      renderCart();
+    }
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("order-note").addEventListener("input", renderCart);
+    document.getElementById("open-cart-btn").addEventListener("click", () => {
+      document.getElementById("cart-drawer").classList.add("open");
+    });
+    document.getElementById("close-cart-btn").addEventListener("click", () => {
+      document.getElementById("cart-drawer").classList.remove("open");
+    });
+    document.getElementById("cart-drawer").addEventListener("click", (e) => {
+      if (e.target.id === "cart-drawer") {
+        e.target.classList.remove("open");
+      }
+    });
+
+    loadProducts();
   </script>
 </body>
 </html>

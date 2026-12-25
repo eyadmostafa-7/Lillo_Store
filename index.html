@@ -2696,12 +2696,14 @@
       showToast(T().outOfStock);
       return;
     }
-    const existing = cart.find((c) => c.id === productId);
+    const ci = hasColors(prod) ? colorIndexOf(prod) : 0;
+    const existing = cart.find((c) => c.id === productId && (c.ci || 0) === ci);
     if (existing) {
       existing.qty += 1;
     } else {
       cart.push({
         id: prod.id,
+        ci: ci,
         name: prod.name,
         name_en: prod.name_en || prod.name,
         price: prod.price,
@@ -2715,8 +2717,10 @@
     showToast(T().added);
   }
 
-  function changeQty(productId, delta) {
-    const idx = cart.findIndex((c) => c.id === productId);
+  const lineKey = (item) => item.id + "::" + (item.ci || 0);
+
+  function changeQty(key, delta) {
+    const idx = cart.findIndex((c) => lineKey(c) === key);
     if (idx === -1) return;
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
@@ -2724,14 +2728,30 @@
     renderCartAll();
   }
 
-  function removeLine(productId) {
-    cart = cart.filter((c) => c.id !== productId);
+  function removeLine(key) {
+    cart = cart.filter((c) => lineKey(c) !== key);
     persistCart();
     renderCartAll();
   }
 
   function lineLabel(item) {
     return currentLang === "en" && item.name_en ? item.name_en : item.name;
+  }
+
+  function lineColorLabel(item) {
+    const prod = findProduct(item.id);
+    if (!prod) return "";
+    const cols = pColors(prod);
+    if (!cols.length) return "";
+    return colorName(cols[item.ci || 0] || cols[0]);
+  }
+
+  function lineImage(item) {
+    const prod = findProduct(item.id);
+    if (!prod) return "";
+    const cols = pColors(prod);
+    if (cols.length) { const c = cols[item.ci || 0] || cols[0]; if (c && c.image) return c.image; }
+    return prod.image || "";
   }
 
   function lineSize(item) {
@@ -2746,25 +2766,26 @@
       return;
     }
     box.innerHTML = cart.map((item) => {
-      const prod = findProduct(item.id);
-      const img = prod ? pImage(prod) : "";
+      const img = lineImage(item);
+      const col = lineColorLabel(item);
       const sz = lineSize(item);
       return `
         <div class="cline">
           ${img ? `<img class="cline-img" src="${esc(img)}" alt="" onerror="this.style.visibility='hidden'" />` : ""}
           <div class="cline-body">
             <div class="cline-name">${esc(lineLabel(item))}</div>
+            ${col ? `<div class="cline-meta">${esc(col)}</div>` : ""}
             ${sz ? `<div class="cline-meta">${esc(sz)}</div>` : ""}
             <div class="cline-meta">${item.price} ${t.currency} × ${item.qty}</div>
             <div class="cline-foot">
               <div class="qty-row">
-                <button class="qty-btn" type="button" data-qty="-1" data-id="${esc(item.id)}" aria-label="−">−</button>
+                <button class="qty-btn" type="button" data-qty="-1" data-key="${esc(lineKey(item))}" aria-label="−">−</button>
                 <span class="qty-val">${item.qty}</span>
-                <button class="qty-btn" type="button" data-qty="1" data-id="${esc(item.id)}" aria-label="+">+</button>
+                <button class="qty-btn" type="button" data-qty="1" data-key="${esc(lineKey(item))}" aria-label="+">+</button>
               </div>
               <span class="cline-price">${item.qty * item.price} ${t.currency}</span>
             </div>
-            <button class="remove-btn" type="button" data-remove="${esc(item.id)}">${t.remove}</button>
+            <button class="remove-btn" type="button" data-remove="${esc(lineKey(item))}">${t.remove}</button>
           </div>
         </div>
       `;
@@ -2821,7 +2842,8 @@
     const total = cartTotal();
     const lines = cart.map((item) => {
       const sz = lineSize(item);
-      return `- [${item.id}] ${lineLabel(item)}${sz ? ` [${sz}]` : ""} (${item.qty} × ${item.price} ${t.currency} = ${item.qty * item.price})`;
+      const extra = [lineColorLabel(item), sz].filter(Boolean).join(" — ");
+      return `- ${lineLabel(item)}${extra ? ` (${extra})` : ""} — ${item.qty} × ${item.price} = ${item.qty * item.price} ${t.currency}`;
     });
     const parts = [t.waIntro, ...lines, `${t.waTotalLabel}: ${total} ${t.currency}`];
     if (giftWrap) parts.push(t.waGift);
@@ -3563,7 +3585,7 @@
 
   $("cart-lines").addEventListener("click", (e) => {
     const qty = e.target.closest("[data-qty]");
-    if (qty) { changeQty(qty.dataset.id, Number(qty.dataset.qty)); return; }
+    if (qty) { changeQty(qty.dataset.key, Number(qty.dataset.qty)); return; }
     const rm = e.target.closest("[data-remove]");
     if (rm) { removeLine(rm.dataset.remove); }
   });

@@ -120,22 +120,22 @@
     "description_en": "Small pouch with a metal frame and a pom-pom, handy for money and cards or as a gift.",
     "colors": [
       {
-        "ar": "بيج",
-        "en": "Beige",
+        "ar": "بيج — إطار ذهبي",
+        "en": "Beige · gold frame",
         "hex": "#E3C9A6",
         "image": "mini-bag.jpg"
       },
       {
-        "ar": "أحمر",
-        "en": "Red",
-        "hex": "#C8323C",
-        "image": "mini-bag-red.jpg"
+        "ar": "برتقالي — إطار أسود",
+        "en": "Orange · black frame",
+        "hex": "#C4763A",
+        "image": "pouch-orange.jpg"
       },
       {
-        "ar": "أسود",
-        "en": "Black",
-        "hex": "#2B2B2B",
-        "image": "mini-bag-black.jpg"
+        "ar": "أسود — إطار ذهبي",
+        "en": "Black · gold frame",
+        "hex": "#232323",
+        "image": "pouch-black.jpg"
       }
     ]
   },
@@ -207,6 +207,66 @@
     "category_en": "Skincare",
     "size": "30 مللي",
     "size_en": "30 ml",
+    "available": true
+  },
+  {
+    "id": "wallet-honey",
+    "name": "بوك جلد قلاب بقفل",
+    "name_en": "Leather Flap Wallet",
+    "price": 175,
+    "image": "wallet-honey.jpg",
+    "description": "بوك جلد لونه عسلي بحواف كانفس وقلاب بقفل، واسع للفلوس والكروت.",
+    "description_en": "Honey leather wallet with canvas trim and a clasp flap, roomy for cash and cards.",
+    "category": "إكسسوارات",
+    "category_en": "Accessories",
+    "available": true
+  },
+  {
+    "id": "wallet-duo",
+    "name": "بوك جلد بسوستة قلاب",
+    "name_en": "Zipped Leather Wallet",
+    "price": 175,
+    "image": "wallet-duo.jpg",
+    "description": "بوك جلد بسوستة وقلاب بقفل، متوفر بلونين عسلي وبيج.",
+    "description_en": "Leather wallet with a zip and a clasp flap, in honey and beige.",
+    "category": "إكسسوارات",
+    "category_en": "Accessories",
+    "available": true
+  },
+  {
+    "id": "wallet-cream",
+    "name": "بوك شمواه بسوار",
+    "name_en": "Suede Wristlet Wallet",
+    "price": 160,
+    "image": "wallet-cream.jpg",
+    "description": "بوك شمواه ناعم بسوار لليد، جيوب للكروت وقفل بضغطة.",
+    "description_en": "Soft suede wallet with a wrist strap, card slots and a press-stud close.",
+    "category": "إكسسوارات",
+    "category_en": "Accessories",
+    "available": true
+  },
+  {
+    "id": "wallet-tan",
+    "name": "بوك جلد صغير",
+    "name_en": "Small Leather Wallet",
+    "price": 160,
+    "image": "wallet-tan.jpg",
+    "description": "بوك جلد صغير بسحاب وجيوب للكروت وسوار لليد.",
+    "description_en": "Small leather wallet with a zip, card slots and a wrist strap.",
+    "category": "إكسسوارات",
+    "category_en": "Accessories",
+    "available": true
+  },
+  {
+    "id": "pouch-pink",
+    "name": "بوك صغير بسوستة",
+    "name_en": "Small Zipped Pouch",
+    "price": 115,
+    "image": "pouch-pink.jpg",
+    "description": "بوك صغير بسوستة وسوار، خفيف ومناسب للشنطة الصغيرة.",
+    "description_en": "Small zipped pouch with a strap, light enough for a small bag.",
+    "category": "إكسسوارات",
+    "category_en": "Accessories",
     "available": true
   }
 ]

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3SVVFRM86H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3SVVFRM86H');
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#ffffff" />
@@ -1639,7 +1647,7 @@
 
   <!-- ============================ MAIN ============================ -->
   <main class="wrap">
-    <div class="announce" id="announce-bar" data-i18n="announce">تشكيلة بادي سبلاش 200 مللي — شحن متاح وتغليف هدايا عند الطلب</div>
+    <div class="announce" id="announce-bar" data-i18n="announce">تشكيلة بادي سبلاش — شحن متاح وتغليف هدايا عند الطلب</div>
 
     <div id="json-alert" class="status-banner" role="status" aria-live="polite">
       <span id="json-alert-text"></span>
@@ -1679,6 +1687,7 @@
         <button class="cat-pill" data-cat="مكياج" data-i18n="catMakeup">مكياج</button>
         <button class="cat-pill" data-cat="هدايا" data-i18n="catGifts">هدايا</button>
         <button class="cat-pill" data-cat="العناية بالبشرة" data-i18n="catSkincare">العناية بالبشرة</button>
+        <button class="cat-pill" data-cat="أدوات منزلية" data-i18n="catHome">أدوات منزلية</button>
         <button class="cat-pill" data-cat="المفضلة" data-i18n="catFavs">♥ المفضلة</button>
       </div>
       <div class="toolbar-side">
@@ -1855,7 +1864,7 @@
       </div>
       <div id="ai-quick-chips" class="ai-quick-row">
         <button class="ai-chip" type="button" data-q="عندي هالات وانتفاخ تحت العين" data-i18n="chip1">هالات وانتفاخ</button>
-        <button class="ai-chip" type="button" data-q="عايز معطر جسم منعش يومي 200 مللي" data-i18n="chip2">سبلاش يومي</button>
+        <button class="ai-chip" type="button" data-q="عايز معطر جسم منعش يومي" data-i18n="chip2">سبلاش يومي</button>
         <button class="ai-chip" type="button" data-q="عايز هدية أنثوية مناسبة للمساء" data-i18n="chip3">هدية مسائية</button>
         <button class="ai-chip" type="button" data-q="محتاج حاجة بسيطة ورخيصة للمكياج" data-i18n="chip4">مكياج بسيط</button>
       </div>
@@ -1960,12 +1969,12 @@
       category: "عطور وسبلاش",
       category_en: "Perfumes & Splashes",
       price: 200,
-      size: "200 مللي",
-      size_en: "200 ml",
+      size: "250 مللي",
+      size_en: "250 ml",
       available: true,
       image: "blooming-peach.jpg",
-      description: "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار — الحجم: 200 مللي.",
-      description_en: "Refreshing body mist with peach and soft floral notes for daytime — Size: 200 ml."
+      description: "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار — الحجم: 250 مللي.",
+      description_en: "Refreshing body mist with peach and soft floral notes for daytime — Size: 250 ml."
     },
     {
       id: "lush-melody-mist",
@@ -1974,12 +1983,12 @@
       category: "عطور وسبلاش",
       category_en: "Perfumes & Splashes",
       price: 200,
-      size: "200 مللي",
-      size_en: "200 ml",
+      size: "250 مللي",
+      size_en: "250 ml",
       available: true,
       image: "lush-melody.jpg",
-      description: "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش — الحجم: 200 مللي.",
-      description_en: "Vibrant fruity body mist with a light, fresh tropical touch — Size: 200 ml."
+      description: "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش — الحجم: 250 مللي.",
+      description_en: "Vibrant fruity body mist with a light, fresh tropical touch — Size: 250 ml."
     },
     {
       id: "magical-melon-mist",
@@ -1988,12 +1997,12 @@
       category: "عطور وسبلاش",
       category_en: "Perfumes & Splashes",
       price: 200,
-      size: "200 مللي",
-      size_en: "200 ml",
+      size: "250 مللي",
+      size_en: "250 ml",
       available: true,
       image: "magical-melon.jpg",
-      description: "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة — الحجم: 200 مللي.",
-      description_en: "Soft body mist with sweet melon notes and a light floral hint — Size: 200 ml."
+      description: "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة — الحجم: 250 مللي.",
+      description_en: "Soft body mist with sweet melon notes and a light floral hint — Size: 250 ml."
     },
     {
       id: "mystery-charm-mist",
@@ -2036,6 +2045,18 @@
       image: "vacation-caffeine-serum.jpg",
       description: "سيرم كافيين 5% مع هيالورونيك أسيد وسنتيلا لتقليل الانتفاخ والهالات — الحجم: 30 مللي.",
       description_en: "5% caffeine serum with hyaluronic acid and centella to reduce puffiness & dark circles — 30 ml."
+    },
+    {
+      id: "white-fluted-vase",
+      name: "فازة أرضية بيضاء مضلعة مع ورد",
+      name_en: "Fluted White Floor Vase with Roses",
+      category: "أدوات منزلية",
+      category_en: "Home & Decor",
+      price: 750,
+      available: true,
+      image: "white-vase.jpg",
+      description: "فازة أرضية بيضاء مضلعة مع ورد صناعي بينك وأبيض، جاهزة للتزويق في البيت أو المكتب. المقاسات كلّمنا عليها على واتساب.",
+      description_en: "Fluted white floor vase with pink and white artificial roses, ready to display at home or the office. Ask about sizes on WhatsApp."
     }
   ];
 
@@ -2043,18 +2064,18 @@
     {
       cat: "عطور وسبلاش",
       img: "blooming-peach.jpg",
-      ar: "بادي سبلاش 200 مللي — انتعاش يدوم طويلاً",
+      ar: "بادي سبلاش — انتعاش يدوم طويلاً",
       arSub: "اضغطي لتصفح المجموعة الكاملة",
-      en: "200 ml Body Splash — Freshness that lasts",
+      en: "Body Splash — Freshness that lasts",
       enSub: "Tap to browse the full collection"
     },
     {
       cat: "عطور وسبلاش",
       img: "lush-melody.jpg",
       ar: "لاش ميلودي وماجيكال ميلون — روائح فاكهية منعشة",
-      arSub: "200 جنيه للزجاجة 200 مللي",
+      arSub: "200 جنيه للزجاجة",
       en: "Lush Melody & Magical Melon — Fruity freshness",
-      enSub: "200 EGP for a 200 ml bottle"
+      enSub: "200 EGP per bottle"
     },
     {
       cat: "مكياج",
@@ -2071,6 +2092,7 @@
     "مكياج": "Makeup",
     "هدايا": "Gifts",
     "العناية بالبشرة": "Skincare",
+    "أدوات منزلية": "Home & Decor",
     "الكل": "All",
     "المفضلة": "Favorites"
   };
@@ -2083,7 +2105,7 @@
       searchAria: "بحث",
       favAria: "المفضلة",
       cartAria: "السلة",
-      announce: "تشكيلة بادي سبلاش 200 مللي — شحن متاح وتغليف هدايا عند الطلب",
+      announce: "تشكيلة بادي سبلاش — شحن متاح وتغليف هدايا عند الطلب",
       aiLabel: "مساعد ليلو",
       vtoLabel: "تجربة الروج",
       catAll: "الكل",
@@ -2091,6 +2113,7 @@
       catMakeup: "مكياج",
       catGifts: "هدايا",
       catSkincare: "العناية بالبشرة",
+      catHome: "أدوات منزلية",
       catFavs: "♥ المفضلة",
       sortDefault: "الترتيب",
       sortRating: "الأعلى تقييماً",
@@ -2204,7 +2227,7 @@
       searchAria: "Search",
       favAria: "Favorites",
       cartAria: "Cart",
-      announce: "200 ml body splashes — delivery and gift wrapping available",
+      announce: "Body splashes — delivery and gift wrapping available",
       aiLabel: "Lillo assistant",
       vtoLabel: "Lip try-on",
       catAll: "All",
@@ -2212,6 +2235,7 @@
       catMakeup: "Makeup",
       catGifts: "Gifts",
       catSkincare: "Skincare",
+      catHome: "Home & Decor",
       catFavs: "♥ Favorites",
       sortDefault: "Sort",
       sortRating: "Top rated",
@@ -2777,7 +2801,7 @@
      PRODUCT SHEET
      ============================================================ */
   function renderScentNotes(prod) {
-    const notes = SCENT_NOTES[prod.id] || (prod.category === "عطور وسبلاش" ? ["200 مللي", "معطر جسم", "يومي"] : ["مكياج", "عملي"]);
+    const notes = SCENT_NOTES[prod.id] || (prod.category === "عطور وسبلاش" ? [prod.size || "معطر جسم", "معطر جسم", "يومي"] : ["مكياج", "عملي"]);
     $("modal-notes").innerHTML = notes.map((n) => `<span class="note-chip">${esc(n)}</span>`).join("");
   }
 
@@ -2897,8 +2921,8 @@
       diagnosisAr = "لخيار سريع وبسيط ومناسب للميزانية، ده أنسب منتج مكياج متوفر:";
       diagnosisEn = "For a simple, budget-friendly makeup pick, here is the best match:";
     } else if (hasFresh) {
-      diagnosisAr = "لانتعاش يومي خفيف بـ 200 مللي، دي أفضل ترشيحاتنا المتوفرة:";
-      diagnosisEn = "For light everyday 200 ml freshness, these are our top matches:";
+      diagnosisAr = "لانتعاش يومي خفيف، دي أفضل ترشيحاتنا المتوفرة:";
+      diagnosisEn = "For light everyday freshness, these are our top matches:";
     }
 
     pool.forEach((p) => {

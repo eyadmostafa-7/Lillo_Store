@@ -18,12 +18,12 @@
     "category": "عطور وسبلاش",
     "category_en": "Perfumes & Splashes",
     "price": 200,
-    "size": "200 مللي",
-    "size_en": "200 ml",
+    "size": "250 مللي",
+    "size_en": "250 ml",
     "available": true,
     "image": "blooming-peach.jpg",
-    "description": "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار — الحجم: 200 مللي.",
-    "description_en": "Refreshing body mist with peach and soft floral notes for daytime — Size: 200 ml."
+    "description": "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار — الحجم: 250 مللي.",
+    "description_en": "Refreshing body mist with peach and soft floral notes for daytime — Size: 250 ml."
   },
   {
     "id": "lush-melody-mist",
@@ -32,12 +32,12 @@
     "category": "عطور وسبلاش",
     "category_en": "Perfumes & Splashes",
     "price": 200,
-    "size": "200 مللي",
-    "size_en": "200 ml",
+    "size": "250 مللي",
+    "size_en": "250 ml",
     "available": true,
     "image": "lush-melody.jpg",
-    "description": "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش — الحجم: 200 مللي.",
-    "description_en": "Vibrant fruity body mist with a light, fresh tropical touch — Size: 200 ml."
+    "description": "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش — الحجم: 250 مللي.",
+    "description_en": "Vibrant fruity body mist with a light, fresh tropical touch — Size: 250 ml."
   },
   {
     "id": "magical-melon-mist",
@@ -46,12 +46,12 @@
     "category": "عطور وسبلاش",
     "category_en": "Perfumes & Splashes",
     "price": 200,
-    "size": "200 مللي",
-    "size_en": "200 ml",
+    "size": "250 مللي",
+    "size_en": "250 ml",
     "available": true,
     "image": "magical-melon.jpg",
-    "description": "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة — الحجم: 200 مللي.",
-    "description_en": "Soft body mist with sweet melon notes and a light floral hint — Size: 200 ml."
+    "description": "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة — الحجم: 250 مللي.",
+    "description_en": "Soft body mist with sweet melon notes and a light floral hint — Size: 250 ml."
   },
   {
     "id": "mystery-charm-mist",
@@ -94,5 +94,17 @@
     "image": "vacation-caffeine-serum.jpg",
     "description": "سيرم كافيين 5% مع هيالورونيك أسيد وسنتيلا لتقليل الانتفاخ والهالات — الحجم: 30 مللي.",
     "description_en": "5% caffeine serum with hyaluronic acid and centella to reduce puffiness & dark circles — 30 ml."
+  },
+  {
+    "id": "white-fluted-vase",
+    "name": "فازة أرضية بيضاء مضلعة مع ورد",
+    "name_en": "Fluted White Floor Vase with Roses",
+    "category": "أدوات منزلية",
+    "category_en": "Home & Decor",
+    "price": 750,
+    "available": true,
+    "image": "white-vase.jpg",
+    "description": "فازة أرضية بيضاء مضلعة مع ورد صناعي بينك وأبيض، جاهزة للتزويق في البيت أو المكتب. المقاسات كلّمنا عليها على واتساب.",
+    "description_en": "Fluted white floor vase with pink and white artificial roses, ready to display at home or the office. Ask about sizes on WhatsApp."
   }
 ]

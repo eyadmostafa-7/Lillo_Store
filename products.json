@@ -117,7 +117,27 @@
     "available": true,
     "image": "mini-bag.jpg",
     "description": "بوك صغير بإطار معدني وبوم بوم، مناسب للفلوس والكروت أو كهدية.",
-    "description_en": "Small pouch with a metal frame and a pom-pom, handy for money and cards or as a gift."
+    "description_en": "Small pouch with a metal frame and a pom-pom, handy for money and cards or as a gift.",
+    "colors": [
+      {
+        "ar": "بيج",
+        "en": "Beige",
+        "hex": "#E3C9A6",
+        "image": "mini-bag.jpg"
+      },
+      {
+        "ar": "أحمر",
+        "en": "Red",
+        "hex": "#C8323C",
+        "image": "mini-bag-red.jpg"
+      },
+      {
+        "ar": "أسود",
+        "en": "Black",
+        "hex": "#2B2B2B",
+        "image": "mini-bag-black.jpg"
+      }
+    ]
   },
   {
     "id": "vacation-retinol-serum",

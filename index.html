@@ -507,6 +507,13 @@
   }
 
   .pcard:hover { border-color: var(--accent); }
+  .pcard-colors { display: flex; align-items: center; gap: 7px; margin-top: 1px; flex-wrap: wrap; }
+  .swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); padding: 0; cursor: pointer; transition: transform .15s ease; }
+  .swatch:hover { transform: scale(1.14); }
+  .swatch.on { box-shadow: 0 0 0 2px var(--accent); }
+  .swatch-name { font-size: .72rem; color: var(--muted); }
+  .modal-colors { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .modal-colors .swatch { width: 20px; height: 20px; }
 
   .pcard-media {
     position: relative;
@@ -1757,6 +1764,7 @@
       <div id="modal-img-wrap" class="pmodal-media">
         <img id="modal-img" src="" alt="" />
       </div>
+      <div id="modal-colors" class="modal-colors"></div>
 
       <h2 id="modal-title" class="pmodal-title"></h2>
       <div id="modal-price" class="pmodal-price"></div>
@@ -2069,7 +2077,12 @@
       available: true,
       image: "mini-bag.jpg",
       description: "بوك صغير بإطار معدني وبوم بوم، مناسب للفلوس والكروت أو كهدية.",
-      description_en: "Small pouch with a metal frame and a pom-pom, handy for money and cards or as a gift."
+      description_en: "Small pouch with a metal frame and a pom-pom, handy for money and cards or as a gift.",
+      colors: [
+        { ar: "بيج", en: "Beige", hex: "#E3C9A6", image: "mini-bag.jpg" },
+        { ar: "أحمر", en: "Red", hex: "#C8323C", image: "mini-bag-red.jpg" },
+        { ar: "أسود", en: "Black", hex: "#2B2B2B", image: "mini-bag-black.jpg" }
+      ]
     },
     {
       id: "vacation-retinol-serum",
@@ -2454,6 +2467,7 @@
   let draftRating = 5;
   let heroIdx = 0;
   let heroTimer = null;
+  let colorPick = {};
 
   const SCENT_NOTES = {
     "blooming-peach-mist": ["خوخ منعش", "زهور ناعمة", "نهاري"],
@@ -2474,6 +2488,23 @@
   const pDesc = (p) => (currentLang === "en" && p.description_en ? p.description_en : (p.description || ""));
   const pCat = (p) => (currentLang === "en" && p.category_en ? p.category_en : (p.category || ""));
   const pSize = (p) => (currentLang === "en" && p.size_en ? p.size_en : (p.size || ""));
+
+  const pColors = (p) => (Array.isArray(p.colors) ? p.colors.filter((c) => c && (c.image || p.image)) : []);
+  const hasColors = (p) => pColors(p).length > 1;
+  const colorIndexOf = (p) => { const n = pColors(p).length; const i = colorPick[p.id] || 0; return i >= 0 && i < n ? i : 0; };
+  const pImage = (p) => {
+    const list = pColors(p);
+    if (list.length) { const c = list[colorIndexOf(p)]; if (c && c.image) return c.image; }
+    return p.image || "";
+  };
+  const colorName = (c) => (currentLang === "en" ? (c.en || c.ar || "") : (c.ar || c.en || ""));
+  function colorSwatchesHTML(item, modal) {
+    const list = pColors(item);
+    if (list.length < 2) return "";
+    const sel = colorIndexOf(item);
+    const btns = list.map((c, i) => `<button type="button" class="swatch${i === sel ? " on" : ""}" data-swatch="${esc(item.id)}" data-ci="${i}" style="background:${esc(c.hex || "#dddddd")}" title="${esc(colorName(c))}" aria-label="${esc(colorName(c))}"></button>`).join("");
+    return `<div class="${modal ? "modal-colors" : "pcard-colors"}"${modal ? ' id="modal-colors"' : ""}>${btns}<span class="swatch-name">${esc(colorName(list[sel]))}</span></div>`;
+  }
 
   function esc(str) {
     return String(str == null ? "" : str)
@@ -2656,7 +2687,7 @@
     }
     box.innerHTML = cart.map((item) => {
       const prod = findProduct(item.id);
-      const img = prod && prod.image ? prod.image : "";
+      const img = prod ? pImage(prod) : "";
       const sz = lineSize(item);
       return `
         <div class="cline">
@@ -2784,12 +2815,13 @@
         <article class="pcard" data-id="${esc(item.id)}">
           <button class="fav-btn ${favorites.includes(item.id) ? "active" : ""}" type="button" data-fav="${esc(item.id)}" aria-label="${t.favAria}">♥</button>
           <div class="pcard-media">
-            ${item.image ? `<img src="${esc(item.image)}" alt="${esc(pName(item))}" loading="lazy" onerror="this.style.visibility='hidden'" />` : ""}
+            ${pImage(item) ? `<img src="${esc(pImage(item))}" alt="${esc(pName(item))}" loading="lazy" onerror="this.style.visibility='hidden'" />` : ""}
           </div>
           <div class="pcard-body">
             <h3 class="pcard-name">${esc(pName(item))}</h3>
             ${meta.length ? `<div class="pcard-meta">${meta.join("<span>·</span>")}</div>` : `<div class="pcard-meta"></div>`}
             <div class="pcard-price">${item.price} ${t.currency}</div>
+            ${colorSwatchesHTML(item)}
             <button class="add-btn" type="button" data-add="${esc(item.id)}" ${inStock ? "" : "disabled"}>${inStock ? t.addToCart : t.outOfStock}</button>
           </div>
         </article>
@@ -2907,14 +2939,17 @@
 
     const imgWrap = $("modal-img-wrap");
     const img = $("modal-img");
-    if (prod.image) {
-      img.src = prod.image;
+    const src0 = pImage(prod);
+    if (src0) {
+      img.src = src0;
       img.alt = pName(prod);
       imgWrap.style.display = "flex";
       img.onerror = () => { imgWrap.style.display = "none"; };
     } else {
       imgWrap.style.display = "none";
     }
+    const colorBox = $("modal-colors");
+    if (colorBox) colorBox.innerHTML = colorSwatchesHTML(prod, true);
 
     const inStock = isInStock(prod);
     const addBtn = $("modal-add-btn");
@@ -3493,12 +3528,40 @@
   });
 
   $("products-list").addEventListener("click", (e) => {
+    const sw = e.target.closest("[data-swatch]");
+    if (sw) {
+      const item = findProduct(sw.dataset.swatch);
+      if (item) {
+        colorPick[item.id] = Number(sw.dataset.ci) || 0;
+        const card = sw.closest(".pcard");
+        if (card) {
+          const imgEl = card.querySelector(".pcard-media img");
+          if (imgEl && pImage(item)) imgEl.src = pImage(item);
+          card.querySelectorAll("[data-swatch]").forEach((b) => b.classList.toggle("on", b.dataset.ci === sw.dataset.ci));
+          const nm = card.querySelector(".swatch-name");
+          if (nm) nm.textContent = colorName(pColors(item)[colorIndexOf(item)]);
+        }
+      }
+      return;
+    }
     const fav = e.target.closest("[data-fav]");
     if (fav) { toggleFavorite(fav.dataset.fav, e); return; }
     const add = e.target.closest("[data-add]");
     if (add) { addToCart(add.dataset.add); return; }
     const card = e.target.closest(".pcard");
     if (card) openModal(card.dataset.id);
+  });
+
+  $("modal-colors").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-swatch]");
+    if (!b) return;
+    const prod = findProduct(b.dataset.swatch);
+    if (!prod) return;
+    colorPick[prod.id] = Number(b.dataset.ci) || 0;
+    const chosen = pColors(prod)[colorIndexOf(prod)];
+    if (chosen && chosen.image) $("modal-img").src = chosen.image;
+    $("modal-colors").innerHTML = colorSwatchesHTML(prod, true);
+    renderProducts();
   });
 
   $("hero-banner").addEventListener("click", () => {

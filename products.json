@@ -268,5 +268,43 @@
     "category": "إكسسوارات",
     "category_en": "Accessories",
     "available": true
+  },
+  {
+    "id": "dolls-gift-set",
+    "name": "بوكس ٥ عرايس",
+    "name_en": "Set of 5 Mini Dolls",
+    "category": "هدايا",
+    "category_en": "Gifts",
+    "price": 850,
+    "available": true,
+    "image": "toys-dolls.jpg",
+    "description": "بوكس هدية فيه ٥ عرايس صغيرة بأشكال وأزياء متنوعة وشعر ناعم، جوه علبة بينك بشريطة — هدية جاهزة.",
+    "description_en": "Gift box with five mini dolls in assorted outfits, in a pink ribboned box — ready to give.",
+    "colors": [
+      {
+        "ar": "شكل ١",
+        "en": "Set 1",
+        "hex": "#E8C9B0",
+        "image": "toys-dolls.jpg"
+      },
+      {
+        "ar": "شكل ٢",
+        "en": "Set 2",
+        "hex": "#E8A33D",
+        "image": "dolls-2.jpg"
+      },
+      {
+        "ar": "شكل ٣",
+        "en": "Set 3",
+        "hex": "#C98B6B",
+        "image": "dolls-3.jpg"
+      },
+      {
+        "ar": "شكل ٤",
+        "en": "Set 4",
+        "hex": "#6B8CAE",
+        "image": "dolls-4.jpg"
+      }
+    ]
   }
 ]

@@ -261,10 +261,22 @@
     "id": "pouch-pink",
     "name": "بوك صغير بسوستة",
     "name_en": "Small Zipped Pouch",
-    "price": 115,
+    "price": 160,
     "image": "pouch-pink.jpg",
     "description": "بوك صغير بسوستة وسوار، خفيف ومناسب للشنطة الصغيرة.",
     "description_en": "Small zipped pouch with a strap, light enough for a small bag.",
+    "category": "إكسسوارات",
+    "category_en": "Accessories",
+    "available": true
+  },
+  {
+    "id": "pouch-phone",
+    "name": "بوك التليفون بسوستة جلد",
+    "name_en": "Leather Phone Pouch",
+    "price": 115,
+    "image": "pouch-zipper.jpg",
+    "description": "بوك صغير للتليفون بسوستة من الجلد المشجر وسوار في اليد، بيشيل الموبايل والكروت.",
+    "description_en": "Small leather phone pouch with a zip and wrist strap, fits a phone and cards.",
     "category": "إكسسوارات",
     "category_en": "Accessories",
     "available": true

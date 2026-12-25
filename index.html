@@ -1838,7 +1838,6 @@
             <span data-i18n="giftWrap">تغليف هدايا</span>
             <input id="gift-wrap-toggle" type="checkbox" />
           </label>
-          <div class="shipnote" id="shipping-meter"></div>
           <div class="sumrow" style="margin-top:var(--s3);">
             <span data-i18n="subtotal">المجموع الفرعي</span>
             <strong id="cart-subtotal">0</strong>
@@ -2841,13 +2840,6 @@
 
     $("cart-subtotal").textContent = `${total} ${t.currency}`;
     $("gift-wrap-toggle").checked = giftWrap;
-
-    const shipEl = $("shipping-meter");
-    if (total >= FREE_SHIPPING_THRESHOLD) {
-      shipEl.textContent = t.shipFree;
-    } else {
-      shipEl.textContent = t.shipLeft(FREE_SHIPPING_THRESHOLD - total);
-    }
 
     if (cart.length) $("wa-confirm-btn").href = waUrl();
   }

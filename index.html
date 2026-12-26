@@ -1206,6 +1206,10 @@
   .cempty strong { font-size: 1.02rem; color: var(--text); font-weight: 800; }
   .cempty p { font-size: 0.84rem; max-width: 26ch; }
 
+  .cline-img, .cline-name { cursor: pointer; }
+  .cline-name { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .15s ease; }
+  .cline-name:hover { text-decoration-color: currentColor; }
+
   .gift-row {
     display: flex;
     align-items: center;
@@ -2993,9 +2997,9 @@
       const sz = lineSize(item);
       return `
         <div class="cline">
-          ${img ? `<img class="cline-img" src="${esc(img)}" alt="" onerror="this.style.visibility='hidden'" />` : ""}
+          ${img ? `<img class="cline-img" src="${esc(img)}" alt="" data-open="${esc(item.id)}" onerror="this.style.visibility='hidden'" />` : ""}
           <div class="cline-body">
-            <div class="cline-name">${esc(lineLabel(item))}</div>
+            <div class="cline-name" data-open="${esc(item.id)}">${esc(lineLabel(item))}</div>
             ${col ? `<div class="cline-meta">${esc(col)}</div>` : ""}
             ${sz ? `<div class="cline-meta">${esc(sz)}</div>` : ""}
             <div class="cline-meta">${item.price} ${t.currency} × ${item.qty}</div>
@@ -3049,6 +3053,16 @@
     $("cart-modal").classList.remove("open");
     $("cart-modal").setAttribute("aria-hidden", "true");
     lockScroll();
+  }
+
+  /* ---------- Open a product's details from the cart ---------- */
+  let modalFromCart = false;
+
+  function openProductFromCart(id) {
+    if (!findProduct(id)) return;
+    modalFromCart = true;
+    closeCart();
+    setTimeout(() => openModal(id), 140);
   }
 
   /* ---------- WhatsApp order ---------- */
@@ -3310,6 +3324,10 @@
     modal.setAttribute("aria-hidden", "true");
     currentModalId = null;
     lockScroll();
+    if (modalFromCart) {
+      modalFromCart = false;
+      openCart();
+    }
   }
 
   /* ============================================================
@@ -3799,6 +3817,8 @@
   });
 
   $("cart-lines").addEventListener("click", (e) => {
+    const open = e.target.closest("[data-open]");
+    if (open) { openProductFromCart(open.dataset.open); return; }
     const qty = e.target.closest("[data-qty]");
     if (qty) { changeQty(qty.dataset.key, Number(qty.dataset.qty)); return; }
     const rm = e.target.closest("[data-remove]");
